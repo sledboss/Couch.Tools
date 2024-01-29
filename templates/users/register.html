@@ -1,0 +1,201 @@
+{% extends "auth-index.html" %}
+{% load static %}
+
+{% block title %}Register{% endblock title %}
+
+{% block content %}
+<div class="container-fluid main-content">
+    <div class="row min-h-100 d-flex justify-content-center align-items-center">
+        <div class="col-12 col-md-8 col-xl-5">
+            <div class="col-12 text-center mb-3">
+                <a href="{% url 'pages:home' %}"> <img src="{% static 'imgs/logo-white.png' %}" class="logo"
+                        alt="" /></a>
+            </div>
+            <form action="{% url 'users:register' %}" class="form mb-3" method="POST" novalidate id="register-form">
+                {% csrf_token %}
+                <h1 class="text-center big-heading">Create an account</h1>
+                <div class="container-fluid">
+                    {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                    <div class="text-danger muted-heading">
+                        {{ error|striptags|safe }}<br>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    <div class="row">
+                        <!-- input  -->
+                        <div class="col-12 mb-3 input-outer">
+                            <label for="" class="form-label">Name</label>
+                            {{ form.user_name }}
+                            <span class="text-danger">{{ form.user_name.errors|striptags }}</span>
+                        </div>
+                        <!-- input  -->
+                        <div class="col-12 mb-3 input-outer">
+                            <label for="" class="form-label">Email</label>
+                            {{ form.email }}
+                            <span class="text-danger">{{ form.email.errors|striptags }}</span>
+                        </div>
+                        <!-- input  -->
+
+                        <div class="col-12 mb-2 input-outer">
+                            <label for="" class="form-label">Password</label>
+                            <div class="form-control r-input col-12 d-flex justify-content-between">
+                                {{ form.password1 }}
+                                <span toggle="#id_password1" title="Show password"
+                                    class="col-1 my-auto fa fa-fw fa-eye-slash field-icon toggle-password"></span>
+                            </div>
+                            <span class="text-danger">{{ form.password.errors|striptags }}</span>
+                        </div>
+                        <!-- input  -->
+
+                        <div class="col-12 mb-2 input-outer">
+                            <label for="" class="form-label">Re-enter password</label>
+                            <div class="form-control r-input col-12 d-flex justify-content-between">
+                                {{ form.password2 }}
+                                <span toggle="#id_password2" title="Show password"
+                                    class="col-1 my-auto fa fa-fw fa-eye-slash field-icon retoggle-password"></span>
+                            </div>
+                            <span class="text-danger">{{ form.password2.errors|striptags }}</span>
+                            <span class="text-purple fs-14">
+                                Your password must contain 8+ characters, 1 number and 1 uppercase letter.
+                            </span>
+                        </div>
+
+                        <div class="col-12 mb-2 input-outer">
+                            <div class="g-recaptcha brochure__form__captcha"
+                                data-sitekey="6LfIPV8kAAAAAFPHKx3JzaP95YuzdhCu9I_3BkLh">
+                            </div>
+                        </div>
+
+                        <div class="text-center mb-3">
+                            <button type="submit" class="btn-login col-12 col-md-8">Signup</button>
+                        </div>
+                        <div class="col-12 mb-2 input-outer">
+                            <p>
+                                By clicking Signup button above, you agree to the
+                                <a href="{% static 'terms.pdf' %}" style="color:#933aa2 !important;" target="_blank">
+                                    Terms & Conditions
+                                </a>
+                                and
+                                <a href="{% static 'privacy.pdf' %}" style="color:#933aa2 !important;" target="_blank">
+                                    Privacy & Policy
+                                </a>
+                            </p>
+                        </div>
+                        <div class="text-center mb-3">
+                            <span><svg xmlns="http://www.w3.org/2000/svg" width="81" height="1" viewBox="0 0 81 1"
+                                    fill="none">
+                                    <path d="M0.5 0.5H81" stroke="url(#paint0_linear_327_9118)" />
+                                    <defs>
+                                        <linearGradient id="paint0_linear_327_9118" x1="40.75" y1="0.500097"
+                                            x2="2.77929" y2="2.60335" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#933AA2" />
+                                            <stop offset="1" stop-color="#8450B4" stop-opacity="0" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </span>
+
+                            <span class="fs-14">or</span>
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="81" height="1" viewBox="0 0 81 1"
+                                    fill="none">
+                                    <path d="M80.5 0.5H-8.34465e-07" stroke="url(#paint0_linear_327_9120)" />
+                                    <defs>
+                                        <linearGradient id="paint0_linear_327_9120" x1="40.25" y1="0.500097"
+                                            x2="78.2207" y2="2.60335" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#933AA2" />
+                                            <stop offset="1" stop-color="#8450B4" stop-opacity="0" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="text-center">
+                            <a href="{% url 'social:begin' 'google-oauth2' %}">
+                                <button class="btn-with-google" type="button">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-12 text-center mb-2">
+                                                <img src="{% static 'imgs/google-ico.png' %}" alt="" class="google-ico">
+                                            </div>
+                                            <div class="col-12">
+                                                Continue with Google
+                                            </div>
+                                        </div>
+                                    </div>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+            <div class="text-center">
+                <a href="{% url 'users:login' %}">
+                    <button class="btn-no-acc col-12 col-md-6 mb-2">
+                        Already have an account? <span class="text-purple fw-bold">Login</span>
+                    </button>
+                </a>
+            </div>
+
+        </div>
+    </div>
+    <img class="abs-tl img-fluid" src="{% static 'imgs/top-left.png' %}" alt="" />
+
+    <img class="abs-bl img-fluid" src="{% static 'imgs/bottom-left.png' %}" alt="" />
+
+    <div>
+        <img class="abs-tr img-fluid" src="{% static 'imgs/top-right.png' %}" alt="" />
+        <img class="abs-tr img-fluid" src="{% static 'imgs/top-on-right.png' %}" alt="" />
+    </div>
+    <img class="abs-br img-fluid" src="{% static 'imgs/bottom-right.png' %}" alt="" />
+    <img class="abs-vector-lines" src="{% static 'imgs/vector-lines.png' %}" alt="" />
+</div>
+{% endblock content %}
+
+{% block javascript %}
+
+<script>
+    var el = document.getElementsByName("csrfmiddlewaretoken");
+    csrf_value = el[0].getAttribute("value");
+
+    $("#register-form").on("submit", function (e) {
+        e.preventDefault();
+        let response = grecaptcha.getResponse();
+        if (response.length == 0) {
+            alert("please verify you are human!");
+            return false;
+        } else {
+            $.ajax({
+                type: "post",
+                url: "/verify-grecaptcha/",
+                dataType: "json",
+                data: JSON.stringify({
+                    data: {
+                        response: response,
+                        csrfmiddlewaretoken: csrf_value,
+                    },
+                }),
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest",
+                    "X-CSRFToken": csrf_value,
+                },
+                success: function (data) {
+                    console.log(data);
+                    if (data.recaptcha == true) {
+                        $("#register-form")[0].submit();
+                    } else {
+                        alert("recapta error");
+                    }
+                },
+                error: (err) => {},
+                cache: false,
+                contentType: false,
+                processData: false,
+            });
+        }
+    })
+</script>
+
+{% endblock javascript %}

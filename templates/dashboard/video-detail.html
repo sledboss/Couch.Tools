@@ -1,0 +1,305 @@
+{% extends "dashboard-index.html" %}
+{% load static %}
+
+
+{% block title %}{{video.title}} / Details{% endblock title %}
+
+{% block content %}
+<div class="container dash-side-outer">
+    <div class="row sticky-top bg-white mb-3 py-2">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="fs-32 fw-600">
+                Welcome,
+                <span class="text-purple">{{request.user.user_name}}</span>
+            </div>
+            <div class="d-flex align-itens-center">
+                <span class="text-truncate me-2">{{request.user.user_name}}</span>
+                <span>
+                    <a href="{% url 'dashboard:accounts' %}">
+                        <img src="{% static "imgs/user-ico.png" %}" class="dash-nav-user" alt="">
+                    </a>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 ">
+            <div class="container r-nav-tab">
+                <!-- NavTabs -->
+                <div class="nav nav-tabs dash-form-area d-lg-flex justify-content-between align-items-center mb-3"
+                    id="myTabs">
+                    <div class="nav-item">
+                        <a class="nav-link active r-dash-active" id="tab1" data-bs-toggle="tab" href="#content1">
+                            Summary
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link r-dash-active" id="tab2" data-bs-toggle="tab" href="#content2">
+                            Transcript
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link r-dash-active" id="tab3" data-bs-toggle="tab" href="#content3">
+                            Video Details
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link r-dash-active" id="tab4" data-bs-toggle="tab" href="#content4">
+                            Tags
+                        </a>
+                    </div>
+                </div>
+                <!-- Tab Content -->
+                <div class="tab-content mt-2">
+                    <div class="tab-pane fade show active" id="content1">
+                        <div class="video-result-outer mb-3">
+                            <div class="col-12 fs-16">
+                                <span class="fs-16">Title:</span>
+                                <span class="fw-bold fs-16 text-black">
+                                    {{video.title}}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="video-result-outer">
+                            <div class="col-12 fs-16 fw-normal text-muted" id="video-summary">
+                                {{video.summary|safe}}
+                            </div>
+                            <div class="text-end">
+                                <button onclick="copyText('video-summary')" class="btn-login">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="content2">
+                        <div class="video-result-outer mb-3">
+                            <div class="col-12 fs-16">
+                                <span class="fs-16">Title:</span>
+                                <span class="fw-bold fs-16 text-black">
+                                    {{video.title}}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="video-result-outer">
+                            <div class="col-12 fs-16 fw-normal text-muted mb-3" id="video-transcript">
+                                {{video.transcription|safe}}
+                            </div>
+                            <div class="text-end">
+                                <button onclick="copyText('video-transcript')" class="btn-login">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="content3">
+                        <div class="video-result-outer">
+                            <div class="col-12 fs-16 fw-normal text-muted">
+                                <div class="col-12 fs-16 mb-3">
+                                    <span class="fs-16">Title:</span>
+                                    <span class="fw-bold fs-16 text-black">
+                                        {{video.title}}
+                                    </span>
+                                </div>
+                                <div class="col-12 fs-16 mb-3">
+                                    <span class="fs-16">Date Added:</span>
+                                    <span class="fw-bold fs-16 text-black">
+                                        {{video.created_at}}
+                                    </span>
+                                </div>
+                                <div class="col-12 fs-16 mb-3">
+                                    <span class="fs-16">Video duration: </span>
+                                    <span class="fw-bold fs-16 text-black">
+                                        {{video.duration}}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="content4">
+                        <div class="video-result-outer">
+                            <form action="" id="tags-form">
+                                <div class="container-fluid">
+                                    <div class="text-end mb-3">
+                                        <span class="btn-login" onclick="addTag()">
+                                            Add another
+                                        </span>
+                                    </div>
+                                    <div class="d-flex flex-wrap tag-body mt-5 mb-5">
+                                        {% for tag in video.tags.all %}
+                                        <div class="video-tag-pills fs-14 fw-600 me-2 d-flex align-items-center">
+                                            <input type="text" value="{{tag.name}}" id="{{tag.id}}"
+                                                class="auto-width-input old-tag" oninput="adjustInputWidth(this)">
+                                            <span onclick='deleteTag(this)' class="remore-tag ms-2">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </span>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="col-md-3 mb-3">
+                                        <button type="submit" class="btn-login col-12">Submit</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block javascript %}
+
+<script>
+    window.onload = function () {
+        var element = document.getElementById('pagevideos');
+        if (element) {
+            element.classList.add('a-sidenav-active');
+        }
+    };
+
+    function copyText(id) {
+        // Get the text content from the paragraph
+        var textToCopy = document.getElementById(id).innerText;
+
+        // Create a textarea element to hold the text temporarily
+        var textarea = document.createElement("textarea");
+        textarea.value = textToCopy;
+
+        // Append the textarea to the body
+        document.body.appendChild(textarea);
+
+        // Select the text in the textarea
+        textarea.select();
+
+        // Copy the selected text to the clipboard
+        document.execCommand("copy");
+
+        // Remove the textarea from the DOM
+        document.body.removeChild(textarea);
+
+        // Provide some visual feedback (you can customize this part)
+        successToast("Text Copied");
+    }
+</script>
+
+<script>
+    // Trigger adjustInputWidth function on page load
+    $(document).ready(function () {
+        $('.auto-width-input').each(function () {
+            adjustInputWidth(this);
+        });
+    });
+
+
+    function adjustInputWidth(input) {
+        var placeholderWidth = input.placeholder.length * 8;
+        var valueWidth = input.value.length * 8;
+        var finalWidth = Math.min(Math.max(placeholderWidth, valueWidth, 30), 200); // Adjust 200 as needed
+
+        $(input).width(finalWidth);
+    }
+
+
+    function addTag() {
+        var newTag = $('<div class="video-tag-pills fs-14 fw-600 me-2 d-flex align-items-center">' +
+            '<input type="text" value="" placeholder="Type new tag" class="auto-width-input new-tag" oninput="adjustInputWidth(this)">' +
+            '  <span onclick="deleteTag(this)" class="remore-tag ms-2"><i class="fa-solid fa-xmark"></i></span>' +
+            '</div>');
+
+        $('.tag-body').append(newTag);
+        adjustInputWidth(newTag.find('.auto-width-input'));
+    }
+
+
+    // Create arrays to store the values
+    var deletedTags = [];
+    var newTags = [];
+    var oldTagValues = {};
+
+    function deleteTag(spanElement) {
+        var tagContainer = $(spanElement).parent();
+        var tagId = tagContainer.find('input').attr('id');
+        var isOldTag = tagContainer.find('input').hasClass('old-tag');
+
+        tagContainer.remove();
+
+        // If it's an old tag, add its ID to the array of deleted tags
+        if (isOldTag) {
+            deletedTags.push(parseInt(tagId));
+        }
+    }
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                // Does this cookie string begin with the name we want?
+                if (cookie.substring(0, name.length + 1) === name + "=") {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    $("#tags-form").on("submit", function (e) {
+        e.preventDefault();
+
+        // Get all elements with the class "new-tags"
+        var inputFields = document.getElementsByClassName("new-tag");
+
+        // Loop over each input field and get its value
+        for (var i = 0; i < inputFields.length; i++) {
+            var value = inputFields[i].value;
+            newTags.push(value);
+        }
+
+        var oldTags = document.getElementsByClassName("old-tag");
+
+        for (var i = 0; i < oldTags.length; i++) {
+            var tag = oldTags[i];
+            var tagId = tag.getAttribute("id");
+            var tagValue = tag.value;
+
+            oldTagValues[tagId] = tagValue;
+        }
+
+
+        var csrfToken = getCookie("csrftoken");
+        let transcriptionId = '{{video.id}}'
+
+        $.ajax({
+            type: "POST",
+            url: "/dashboard/tags/",
+            data: {
+                csrfmiddlewaretoken: csrfToken,
+                old_tags: JSON.stringify(oldTagValues),
+                new_tags: JSON.stringify(newTags),
+                deleted_tags: JSON.stringify(deletedTags),
+                transcription_id: transcriptionId,
+            },
+            success: function (response) {
+                // Handle success if needed
+                oldTagValues = []
+                newTags = []
+                deletedTags = []
+                successToast(response.message);
+                setTimeout(function () {
+                    // Reload the page
+                    location.reload();
+                }, 1000); // 3000 milliseconds = 3 seconds
+            },
+            error: function (error) {
+                // Handle error if needed
+                console.error("Error sending tags to the backend", error);
+            }
+        });
+    })
+</script>
+{% endblock javascript %}

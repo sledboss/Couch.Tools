@@ -1,0 +1,99 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Couch Tools / {% block title %}{% endblock title %}</title>
+    <link rel="icon" href="{% static "imgs/logo.png" %}" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="{% static 'bs.min.css' %}" rel="stylesheet" type="text/css" />
+    <link href="{% static 'styles.css' %}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script src="https://www.google.com/recaptcha/api.js"></script>
+    {% csrf_token %}
+    <input type="hidden" name="csrfmiddlewaretoken" value="ckhUdNOTj88A...hfTnREALlks2kz">
+    <style>
+        .block {
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row align-items-stretch">
+            <div class="col-12 col-lg-2 px-auto px-lg-0 w20">
+                {% include "components/side-menu.html" %}
+            </div>
+            <div class="col-12 col-lg-10 dash-side-outer-most w80 animate__animated animate__fadeIn">
+                {% include "components/toast.html" %}
+                {% block content %}{% endblock content %}
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.1.1.min.js"> </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous">
+    </script>
+
+
+    <script>
+        function successToast(message) {
+            const success_toast = $("#success-toast");
+            $("#success-message").html(message);
+            const toast = new bootstrap.Toast(success_toast)
+            toast.show()
+            return true
+        }
+
+        function errorToast(message) {
+            const error_toast = $("#error-toast");
+            $("#error-message").html(message);
+            const toast = new bootstrap.Toast(error_toast)
+            toast.show()
+            return true
+        }
+
+        $(".toggle-password, .retoggle-password").click(function () {
+            $(this).toggleClass("fa-eye text-primary fa-eye-slash");
+            var input = $($(this).attr("toggle"));
+            if (input.attr("type") == "password") {
+                input.attr("type", "text");
+            } else {
+                input.attr("type", "password");
+            }
+        });
+    </script>
+
+    {% if messages %}
+    {% for message in messages %}
+    {% if message.tags == "success" %}
+    <script>
+        $(window).on("load", function () {
+            successToast('{{message}}');
+        });
+    </script>
+    {% endif %}
+    {% if message.tags == "error" %}
+    <script>
+        $(window).on("load", function () {
+            errorToast('{{message}}');
+        });
+    </script>
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+
+    {% block javascript %}{% endblock javascript %}
+</body>
+
+</html>

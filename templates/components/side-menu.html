@@ -1,0 +1,422 @@
+{% load static %}
+{% load custom_tags %}
+
+<!-- Button trigger modal -->
+<!-- Modal -->
+<div class="modal fade dark-modal" id="subs-modal" tabindex="-1" aria-labelledby="subs-modalLabel" aria-hidden="true">
+   <div class="modal-dialog subs-modal ">
+      <div class="modal-content bg-transparent border-0">
+         <div class="modal-header d-none">
+            <h5 class="modal-title" id="subs-modalLabel">Modal title</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+         </div>
+         <div class="modal-body">
+            <div class="container">
+               <div class="d-flex justify-content-center mb-3">
+                  <div class="text-center modaldiv">
+                     You have {% get_transcribe_count request.user %}
+                     remaining free video summaries. <br /> Upgrade to one of our premium subscription
+                     packages to have unlimited access 🚀
+                  </div>
+               </div>
+               <div class="row  align-items-center">
+                  <div>
+                     <h1 class="text-center fs-56 text-white fw-600 fst-italic">
+                        Subscription Packages
+                     </h1>
+                  </div>
+                  <div class="container-fluid">
+                     <div class="row text-center d-flex justify-content-center mb-5">
+                        {% comment %} <div class="selected-currency text-white fs-24 fw-600 fst-italic">
+                           Currency selected: <span>AUD</span>
+                        </div> {% endcomment %}
+                     </div>
+                     <div class="row align-items-stretch">
+                        <div class="col-12 col-md-6 d-flex justify-content-center mb-sm-100">
+                           <div class="sub-card">
+                              <div class="col-12">
+                                 <h3 class="fs-32 fw-400 text-white mb-3">
+                                    Premium
+                                 </h3>
+                                 <div class="mb-70">
+                                    <h3 class="fs-48 text-white fst-italic">
+                                       $12.99 <span class="fs-16">(monthly subscription)</span>
+                                    </h3>
+                                 </div>
+                                 <div>
+                                    <div class="container-fluid">
+                                       <div class="row">
+                                          <div class="col-12 mb-32">
+                                             <span>
+                                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                                   xmlns="http://www.w3.org/2000/svg">
+                                                   <path
+                                                      d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                      stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                                </svg>
+                                             </span>
+                                             <span class="fs-22 text-white fw-400">
+                                                Technical Support
+                                             </span>
+                                          </div>
+                                          <div class="col-12 mb-32">
+                                             <span>
+                                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                                   xmlns="http://www.w3.org/2000/svg">
+                                                   <path
+                                                      d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                      stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                                </svg>
+                                             </span>
+                                             <span class="fs-22 text-white fw-400">
+                                                Unlimited Transcriptions
+                                             </span>
+                                          </div>
+                                          <div class="col-12 mb-32">
+                                             <span>
+                                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                                   xmlns="http://www.w3.org/2000/svg">
+                                                   <path
+                                                      d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                      stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                                </svg>
+                                             </span>
+                                             <span class="fs-22 text-white fw-400">
+                                                Cloud transcription storage
+                                             </span>
+                                          </div>
+                                          <div class="col-12 mb-70">
+                                             <span>
+                                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                                   xmlns="http://www.w3.org/2000/svg">
+                                                   <path
+                                                      d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                      stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                                </svg>
+                                             </span>
+                                             <span class="fs-22 text-white fw-400">
+                                                Access to future updates
+                                             </span>
+                                          </div>
+                                          <div class="col-12 text-center">
+                                             <a type="button" style="text-decoration:none !important;"
+                                                href="{% url 'subscriptions:checkout' 'price_1OUPUPHizDHn8BHXLUsxyoFv' %}"
+                                                class="btn-buy-now col-8 fst-italic fw-600">
+                                                Buy now
+                                             </a>
+                                          </div>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex justify-content-center mb-sm-100">
+                           <div class="sub-card position-relative">
+                              <span class="r-badge">
+                                 <div class="position-relative">
+                                    <img src="{% static "imgs/badge.png" %}" class="" alt="badge">
+                                    <div class="text-center badge-text fst-italic">
+                                       <h4 class="fs-24 fw-600 mb-0">
+                                          20%
+                                       </h4>
+                                       <h3 class="fs-16">
+                                          off
+                                       </h3>
+                                    </div>
+                                 </div>
+                              </span>
+                              <div class="col-12">
+                                 <h3 class="fs-32 fw-400 text-white mb-3">
+                                    Premium - Student
+                                 </h3>
+                                 <div class="mb-70">
+                                    <h3 class="fs-48 text-white fst-italic">
+                                       $10.40 <span class="fs-16">(monthly student subscription)</span>
+                                    </h3>
+                                 </div>
+                                 <div>
+                                    <div class="container-fluid">
+                                       <div class="row">
+                                          <div class="col-12 mb-32">
+                                             <span>
+                                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                                   xmlns="http://www.w3.org/2000/svg">
+                                                   <path
+                                                      d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                      stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                                </svg>
+                                             </span>
+                                             <span class="fs-22 text-white fw-400">
+                                                Technical Support
+                                             </span>
+                                          </div>
+                                          <div class="col-12 mb-32">
+                                             <span>
+                                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                                   xmlns="http://www.w3.org/2000/svg">
+                                                   <path
+                                                      d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                      stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                                </svg>
+                                             </span>
+                                             <span class="fs-22 text-white fw-400">
+                                                Unlimited Transcriptions
+                                             </span>
+                                          </div>
+                                          <div class="col-12 mb-32">
+                                             <span>
+                                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                                   xmlns="http://www.w3.org/2000/svg">
+                                                   <path
+                                                      d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                      stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                                </svg>
+                                             </span>
+                                             <span class="fs-22 text-white fw-400">
+                                                Cloud transcription storage
+                                             </span>
+                                          </div>
+                                          <div class="col-12 mb-70">
+                                             <span>
+                                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                                   xmlns="http://www.w3.org/2000/svg">
+                                                   <path
+                                                      d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                      stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                                </svg>
+                                             </span>
+                                             <span class="fs-22 text-white fw-400">
+                                                Access to future updates
+                                             </span>
+                                          </div>
+                                          <div class="col-12 text-center mb-2">
+                                             <a type="button" style="text-decoration:none !important;"
+                                                href="{% url 'subscriptions:checkout' 'price_1OUPV1HizDHn8BHXaq5jdKWB' %}"
+                                                class="btn-buy-now col-8 fst-italic fw-600">
+                                                Buy now
+                                             </a>
+                                          </div>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="modal-footer d-none">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary">Save changes</button>
+         </div>
+      </div>
+   </div>
+</div>
+
+<nav class="navbar navbar-expand-lg per-h-100 align-items-start">
+   <div class="container-fluid  d-lg-block sidenav-figma">
+      <div class="side-nav-top d-lg-none mb-3">
+         <a class="navbar-brand " href="{% url "dashboard:dashboard" %}">
+            <img src="{% static "imgs/logo-white.png" %}" class="img-fluid logo" alt="Logo">
+         </a>
+      </div>
+      <button class="navbar-toggler ms-auto btn-summarise ms-auto bg-purple border-0 outline-0 mb-3" type="button"
+         data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+         aria-expanded="false" aria-label="Toggle navigation">
+         <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse per-h-100" id="navbarSupportedContent">
+         <div class="per-h-100">
+            <div class="container d-flex align-items-stretch per-h-100 p-lg-0">
+               <div class="row px-23">
+                  <div class="p-0">
+                     <div class="side-nav-top d-none d-lg-block">
+                        <a class="navbar-brand " href="{% url "pages:home" %}">
+                           <img src="{% static "imgs/logo-white.png" %}" class="img-fluid logo" alt="Logo">
+                        </a>
+                     </div>
+                     <a href="{% url "dashboard:dashboard" %}" id="pagedashboard" class="a-sidenav  col-12">
+                        <span class="me-2 d-flex align-items-center">
+                           <svg width="20" height="21" viewBox="0 0 20 21" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                 d="M17.5 8.95869V15.4724C17.5 17.3287 16.0076 18.8334 14.1667 18.8334H5.83333C3.99238 18.8334 2.5 17.3287 2.5 15.4725V8.95869C2.5 7.94956 2.9497 6.99383 3.72488 6.35552L7.89155 2.92454C9.11859 1.91415 10.8814 1.91415 12.1084 2.92454L16.2751 6.35552C17.0503 6.99383 17.5 7.94956 17.5 8.95869ZM8.33333 14.8751C7.98816 14.8751 7.70833 15.1549 7.70833 15.5001C7.70833 15.8453 7.98816 16.1251 8.33333 16.1251H11.6667C12.0118 16.1251 12.2917 15.8453 12.2917 15.5001C12.2917 15.1549 12.0118 14.8751 11.6667 14.8751H8.33333Z"
+                                 fill="white" />
+                           </svg>
+                        </span>
+                        <span>
+                           Home
+                        </span>
+                     </a>
+                     <a href="{% url 'dashboard:videos' %}" id="pagevideos" class="a-sidenav col-12">
+                        <span class="me-2 d-flex align-items-center">
+                           <svg width="20" height="21" viewBox="0 0 20 21" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                 d="M11.0427 6.75072C10.8129 7.09537 10.9061 7.56102 11.2507 7.79078C11.5954 8.02055 12.061 7.92742 12.2908 7.58277L11.0427 6.75072ZM8.95745 2.58277C9.18722 2.23813 9.09409 1.77247 8.74944 1.54271C8.40479 1.31295 7.93914 1.40608 7.70938 1.75072L8.95745 2.58277ZM4.37604 6.75072C4.14628 7.09537 4.23941 7.56102 4.58406 7.79078C4.9287 8.02055 5.39435 7.92742 5.62412 7.58277L4.37604 6.75072ZM7.9686 11.5811C7.64516 11.3223 7.17319 11.3748 6.91443 11.6982C6.65567 12.0217 6.70811 12.4936 7.03156 12.7524L7.9686 11.5811ZM8.96076 13.3353L9.42929 12.7496L8.96076 13.3353ZM10.1085 13.2333L9.54406 12.7394V12.7394L10.1085 13.2333ZM13.0645 10.994C13.3373 10.6822 13.3057 10.2084 12.994 9.93565C12.6822 9.66289 12.2084 9.69447 11.9356 10.0062L13.0645 10.994ZM5.00008 2.91675H15.0001V1.41675H5.00008V2.91675ZM2.41675 15.5001V5.50008H0.916748V15.5001H2.41675ZM17.5834 5.50008V15.5001H19.0834V5.50008H17.5834ZM15.0001 18.0834H5.00008V19.5834H15.0001V18.0834ZM17.5834 15.5001C17.5834 16.9268 16.4268 18.0834 15.0001 18.0834V19.5834C17.2552 19.5834 19.0834 17.7552 19.0834 15.5001H17.5834ZM0.916748 15.5001C0.916748 17.7552 2.74492 19.5834 5.00008 19.5834V18.0834C3.57335 18.0834 2.41675 16.9268 2.41675 15.5001H0.916748ZM15.0001 2.91675C16.4268 2.91675 17.5834 4.07335 17.5834 5.50008H19.0834C19.0834 3.24492 17.2552 1.41675 15.0001 1.41675V2.91675ZM5.00008 1.41675C2.74492 1.41675 0.916748 3.24492 0.916748 5.50008H2.41675C2.41675 4.07335 3.57335 2.91675 5.00008 2.91675V1.41675ZM1.66675 7.91675H18.3334V6.41675H1.66675V7.91675ZM14.376 1.75072L11.0427 6.75072L12.2908 7.58277L15.6241 2.58277L14.376 1.75072ZM7.70938 1.75072L4.37604 6.75072L5.62412 7.58277L8.95745 2.58277L7.70938 1.75072ZM7.03156 12.7524L8.49224 13.9209L9.42929 12.7496L7.9686 11.5811L7.03156 12.7524ZM10.6729 13.7272L13.0645 10.994L11.9356 10.0062L9.54406 12.7394L10.6729 13.7272ZM8.49224 13.9209C9.15388 14.4503 10.115 14.3649 10.6729 13.7272L9.54406 12.7394C9.51469 12.773 9.46411 12.7775 9.42929 12.7496L8.49224 13.9209Z"
+                                 fill="white" />
+                           </svg>
+                        </span>
+                        <span>
+                           Videos
+                        </span>
+                     </a>
+                     <a href="{% url "dashboard:tags" %}" id="pagetags" class="a-sidenav  col-12">
+                        <span class="me-2 d-flex align-items-center">
+                           <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                 d="M21 8.75001H16.4437L17.2378 4.38407C17.2697 4.18995 17.2241 3.99107 17.1107 3.83029C16.9974 3.66951 16.8254 3.55971 16.6318 3.52454C16.4383 3.48937 16.2386 3.53165 16.076 3.64228C15.9133 3.75291 15.8006 3.92302 15.7622 4.11595L14.9184 8.75001H10.4438L11.2378 4.38407C11.2697 4.18995 11.2241 3.99107 11.1107 3.83029C10.9974 3.66951 10.8254 3.55971 10.6318 3.52454C10.4383 3.48937 10.2386 3.53165 10.076 3.64228C9.91331 3.75291 9.80062 3.92302 9.76219 4.11595L8.91937 8.75001H4.5C4.30109 8.75001 4.11032 8.82903 3.96967 8.96968C3.82902 9.11033 3.75 9.3011 3.75 9.50001C3.75 9.69892 3.82902 9.88969 3.96967 10.0303C4.11032 10.171 4.30109 10.25 4.5 10.25H8.64656L7.82812 14.75H3C2.80109 14.75 2.61032 14.829 2.46967 14.9697C2.32902 15.1103 2.25 15.3011 2.25 15.5C2.25 15.6989 2.32902 15.8897 2.46967 16.0303C2.61032 16.171 2.80109 16.25 3 16.25H7.55625L6.76219 20.6159C6.72666 20.8116 6.77031 21.0134 6.88353 21.1769C6.99675 21.3404 7.17027 21.4522 7.36594 21.4878C7.41015 21.496 7.45503 21.5001 7.5 21.5C7.67548 21.4998 7.84532 21.438 7.97996 21.3255C8.11459 21.2129 8.20551 21.0567 8.23688 20.8841L9.08063 16.25H13.5563L12.7622 20.6159C12.7267 20.8116 12.7703 21.0134 12.8835 21.1769C12.9967 21.3404 13.1703 21.4522 13.3659 21.4878C13.4102 21.496 13.455 21.5001 13.5 21.5C13.6755 21.4998 13.8453 21.438 13.98 21.3255C14.1146 21.2129 14.2055 21.0567 14.2369 20.8841L15.0806 16.25H19.5C19.6989 16.25 19.8897 16.171 20.0303 16.0303C20.171 15.8897 20.25 15.6989 20.25 15.5C20.25 15.3011 20.171 15.1103 20.0303 14.9697C19.8897 14.829 19.6989 14.75 19.5 14.75H15.3534L16.1719 10.25H21C21.1989 10.25 21.3897 10.171 21.5303 10.0303C21.671 9.88969 21.75 9.69892 21.75 9.50001C21.75 9.3011 21.671 9.11033 21.5303 8.96968C21.3897 8.82903 21.1989 8.75001 21 8.75001ZM13.8281 14.75H9.35344L10.1719 10.25H14.6466L13.8281 14.75Z"
+                                 fill="white" />
+                           </svg>
+                        </span>
+                        <span>
+                           Tags
+                        </span>
+                     </a>
+                     <a href="{% url "dashboard:accounts" %}" id="pageaccounts" class="a-sidenav col-12">
+                        <span class="me-2 d-flex align-items-center">
+                           <svg width="20" height="21" viewBox="0 0 20 21" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <ellipse cx="10.0001" cy="15.0834" rx="5.83333" ry="2.91667" stroke="white"
+                                 stroke-width="1.5" stroke-linejoin="round" />
+                              <circle cx="10.0001" cy="6.33333" r="3.33333" stroke="white" stroke-width="1.5"
+                                 stroke-linejoin="round" />
+                           </svg>
+                        </span>
+                        <span>
+                           Accounts
+                        </span>
+                     </a>
+                     {% comment %}
+                     <a href="" class="a-sidenav  col-12">
+                        <span class="me-2 d-flex align-items-center">
+                           <svg width="20" height="21" viewBox="0 0 20 21" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                 d="M7.50011 13L8.8216 14.3214C9.47247 14.9723 10.5277 14.9723 11.1786 14.3214L12.5001 13M10.0001 14.6666V10.5M16.6668 6.33329V7.16663H3.33344V4.66663C3.33344 3.28591 4.45273 2.16663 5.83344 2.16663H7.97442C8.53113 2.16663 9.07191 2.35244 9.51104 2.69463L10.2947 3.30529C10.7339 3.64747 11.2746 3.83329 11.8314 3.83329H14.1668C15.5475 3.83329 16.6668 4.95258 16.6668 6.33329ZM2.89509 7.16663H17.1051C18.1662 7.16663 18.9571 8.14499 18.7348 9.18251L17.2314 16.1984C16.9021 17.7353 15.5438 18.8333 13.9721 18.8333H6.02816C4.45637 18.8333 3.09816 17.7353 2.76882 16.1984L1.26542 9.18251C1.04309 8.14499 1.83401 7.16663 2.89509 7.16663Z"
+                                 stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                           </svg>
+                        </span>
+                        <span>
+                           Downloads
+                        </span>
+                     </a>
+                     {% endcomment %}
+                  </div>
+                  <div class="container-fluid p-0">
+                     <div class="row align-items-end per-h-100">
+                        <div class="col-12 side-nav-bottom mt-5 ">
+                           <a href="{% url "dashboard:setting" %}" id="pagesetting" class="a-sidenav col-12">
+                              <span class="me-2 d-flex align-items-center">
+                                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                       d="M12.8485 4.5H11.1515C10.2143 4.5 9.45453 5.21634 9.45453 6.1C9.45453 7.11121 8.37258 7.75411 7.48444 7.27064L7.39423 7.22153C6.58258 6.77971 5.54472 7.04191 5.07612 7.80717L4.22763 9.19281C3.75902 9.95808 4.03711 10.9366 4.84877 11.3785C5.73734 11.8622 5.73733 13.1378 4.84876 13.6215C4.03711 14.0634 3.75902 15.0419 4.22763 15.8072L5.07612 17.1928C5.54472 17.9581 6.58258 18.2203 7.39423 17.7785L7.48444 17.7294C8.37258 17.2459 9.45453 17.8888 9.45453 18.9C9.45453 19.7837 10.2143 20.5 11.1515 20.5H12.8485C13.7857 20.5 14.5455 19.7837 14.5455 18.9C14.5455 17.8888 15.6274 17.2459 16.5156 17.7294L16.6058 17.7785C17.4174 18.2203 18.4553 17.9581 18.9239 17.1928L19.7724 15.8072C20.241 15.0419 19.9629 14.0634 19.1512 13.6215C18.2627 13.1378 18.2627 11.8622 19.1512 11.3785C19.9629 10.9366 20.241 9.95809 19.7724 9.19283L18.9239 7.80719C18.4553 7.04192 17.4174 6.77972 16.6058 7.22154L16.5156 7.27065C15.6274 7.75412 14.5455 7.11122 14.5455 6.1C14.5455 5.21634 13.7857 4.5 12.8485 4.5Z"
+                                       stroke="white" stroke-width="1.5" stroke-linejoin="round" />
+                                    <circle cx="12" cy="12.5" r="3" stroke="white" stroke-width="1.5" />
+                                 </svg>
+                              </span>
+                              <span>
+                                 Settings
+                              </span>
+                           </a>
+                           <a href="{% url "users:logout" %}" class="a-sidenav  col-12">
+                              <span class="me-2 d-flex align-items-center">
+                                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 9.5L9 12.5M9 12.5L12 15.5M9 12.5H21" stroke="white" stroke-width="1.5"
+                                       stroke-linecap="round" stroke-linejoin="round" />
+                                    <path
+                                       d="M15 8V7.5C15 5.29086 13.2091 3.5 11 3.5H7C4.79086 3.5 3 5.29086 3 7.5V17.5C3 19.7091 4.79086 21.5 7 21.5H11C13.2091 21.5 15 19.7091 15 17.5V17"
+                                       stroke="white" stroke-width="1.5" stroke-linecap="round"
+                                       stroke-linejoin="round" />
+                                 </svg>
+                              </span>
+                              <span>
+                                 Logout
+                              </span>
+                           </a>
+                           <div class="container-fluid">
+                              <div class="row">
+                                 <div class="col-12 p-0">
+                                    <div class="subscription-outer">
+                                       <div class="container-fluid">
+                                          <div class="row">
+                                             <div class="col-12 p-0">
+                                                <div class="row align-items-center mb-3">
+                                                   <div class="col-1">
+                                                      <svg width="25" height="24" viewBox="0 0 25 24" fill="none"
+                                                         xmlns="http://www.w3.org/2000/svg">
+                                                         <path d="M13.75 5L8.5 12H15.5L10.25 19" stroke="white"
+                                                            stroke-width="3" stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                      </svg>
+                                                   </div>
+                                                   <div class="col text-center ">
+                                                      <div>
+                                                         {% if request.user.is_subscribed %}
+                                                         <span class="fs-16 fw-600 text-white">
+                                                            Manage your<br />
+                                                            Subscription
+                                                         </span>
+                                                         {% else %}
+                                                         <span class="fs-16 fw-600 text-white">
+                                                            Upgrade to Premium <br /> for
+                                                            unlimited
+                                                            access
+                                                         </span>
+                                                         {% endif %}
+                                                      </div>
+                                                   </div>
+                                                </div>
+                                                <div class="row align-items-center mb-3">
+                                                   <div class="col-1">
+                                                   </div>
+                                                   <div class="col text-center">
+                                                      <div>
+                                                         {% if not request.user.is_subscribed %}
+                                                         <span class="fs-14 fw-600 text-white ">
+                                                            You only have {% get_transcribe_count request.user %}
+                                                            more <br /> video
+                                                            summaries
+                                                            left
+                                                         </span>
+                                                         {% endif %} 
+                                                      </div>
+                                                   </div>
+                                                </div>
+                                                <h5 class="fs-14 fw-600">
+                                                </h5>
+                                                <div class="col-12">
+                                                   {% if request.user.is_subscribed %}
+                                                   <a href="{% url 'subscriptions:manage_subscription' %}"
+                                                      class="a-sidenav a-sidenav-active d-flex justify-content-center fs-14">
+                                                      Manage
+                                                   </a>
+                                                   {% else %}
+                                                   <a href="" data-bs-toggle="modal" data-bs-target="#subs-modal"
+                                                      class="a-sidenav a-sidenav-active d-flex justify-content-center fs-14">
+                                                      Upgrade Now
+                                                   </a>
+                                                   {% endif %}
+                                                </div>
+                                             </div>
+                                          </div>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</nav>

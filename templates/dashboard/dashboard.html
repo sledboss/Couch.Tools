@@ -1,0 +1,308 @@
+{% extends "dashboard-index.html" %}
+{% load static %}
+
+{% block title %}{{request.user.user_name}} / Dashboard{% endblock title %}
+
+{% block content %}
+<div class="container dash-side-outer">
+    <div class="row sticky-top bg-white mb-3 py-2">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="fs-32 fw-600">
+                Welcome,
+                <span class="text-purple">{{request.user.user_name}}</span>
+            </div>
+            <div class="d-flex align-itens-center">
+                <span class="text-truncate me-2">{{request.user.user_name}}</span>
+                <span>
+                    <a href="{% url 'dashboard:accounts' %}">
+                        <img src="{% static "imgs/user-ico.png" %}" class="dash-nav-user" alt="">
+                    </a>
+                </span>
+            </div>
+        </div>
+        {% if not user.email_verified %}
+        <div class="alert alert-warning mt-4 d-flex justify-content-center align-items-center" role="alert">
+            Email verification mail has been sent, please check your mailbox and verify in order to enjoy our services.
+        </div>
+        {% endif %}
+    </div>
+    <div class="container-fluid mb-5">
+        <div class="row dash-form-area justify-content-center">
+            <div class="col-12 col-md-10 ">
+                <form action="{% url 'dashboard:dashboard' %}" method="post" enctype="multipart/form-data"
+                    id="transcribe-form">
+                    {% csrf_token %}
+                    <h5 class="fw-400 fs-20 mb-3">
+                        Enter a youtube video link / URL to begin summarising
+                    </h5>
+                    <div class="">
+                        <label for="" class="form-label d-none">
+                        </label>
+                        <div class="container-fluid">
+                            <div class="row align-items-center">
+                                <div class="col-12 col-lg-8 mb-3">
+                                    <input name="url" id="url" type="text" class="form-control me-2 border-0 col-12"
+                                        id="" aria-describedby="" placeholder="Enter URL here" />
+                                </div>
+                                <div class="col-12 col-lg-auto mb-3">
+                                    <span>
+                                        <button type="submit" class="btn-summarise">Summarise</button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-lg-flex align-items-center">
+                        or
+                        <span>
+                            <input name="file" type="file" class="btn-dash-upload" id="fileInput" accept=".mp4, .mp3" />
+                            <label for="fileInput" class="btn-dash-upload-label mx-2" id="file-label">
+                                Upload local file
+                            </label>
+                        </span>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+        <div class="modal" tabindex="-1" id="loader-modal">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row justify-content-center my-3 mb-5 mt-5" id="transcribings">
+                            <div class="d-md-flex align-items-center justify-content-center ">
+                                <img src="{% static 'imgs/logo.png' %}" class="transcribing-logo mx-2" alt="">
+                                <span class="fw-600 fs-52 text-black">Transcribing<span
+                                        class="loading-text">...</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row justify-content-center my-3" id="transcribing-error" style="display:none;">
+            <div class="col-12 col-lg-6 text-center">
+                <h4 class="fw-600 fs-52 text-black">
+                    ⚠️ Sorry, we couldn’t process your video.
+                </h4>
+                <h4 class="fw-normal fs-20 text-black mt-3" id="transcribing-error-text">
+                </h4>
+            </div>
+        </div>
+    </div>
+
+    <div id="result"></div>
+
+</div>
+{% endblock content %}
+
+{% block javascript %}
+
+<script>
+    window.onload = function () {
+        var element = document.getElementById('pagedashboard');
+        if (element) {
+            element.classList.add('a-sidenav-active');
+        }
+    };
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('.btn-dash-upload').change(function () {
+            var fileInputLabel = $(this).next(
+                '.btn-dash-upload-label'); // Get the label next to the input
+
+            if (this.files.length > 0) {
+                var fileName = this.files[0].name;
+                var truncatedFileName = fileName.length > 5 ? fileName.substring(0, 5) + '...' :
+                    fileName;
+                fileInputLabel.text('File Selected: ' + truncatedFileName);
+            } else {
+                fileInputLabel.text('Choose File');
+            }
+        });
+
+        $('.btn-dash-upload-label').click(function () {
+            var fileInput = $(this).prev('.btn-dash-upload'); // Get the input before the label
+            fileInput.val(''); // Reset the input
+            $(this).text('Choose File');
+        });
+
+        $("#transcribe-form").on("submit", function (e) {
+            e.preventDefault();
+            // Get values from form fields
+            var url = $("#url").val();
+            var file = $("#fileInput").val();
+
+            // Check if both fields are empty
+            if (!url.trim() && !file.trim()) {
+                // Both fields are empty, show alert
+                alert("Please enter a valid youtube url or choose a file");
+                return;
+            }
+
+            var form = $(this);
+            var formData = new FormData(this);
+            var url = form.attr("action");
+            $.ajax({
+                type: "POST",
+                url: url,
+                data: formData,
+                beforeSend: function () {
+                    $("#transcribing-error").hide();
+                    $("#loader-modal").modal("show");
+                    $("#result").html('');
+                    $("body").addClass("block");
+                },
+                success: function (response) {
+                    $("#loader-modal").modal("hide");
+                    $("body").removeClass("block");
+                    appendResult(response.data);
+                },
+                error: function (err) {
+                    $("body").removeClass("block");
+                    $("#loader-modal").modal("hide");
+                    errorToast(err.responseJSON.message);
+                    $("#transcribing-error-text").html(err.responseJSON.message)
+                    $("#transcribing-error").show();
+                },
+
+
+                cache: false,
+                contentType: false,
+                processData: false,
+            });
+            $("#transcribe-form")[0].reset();
+            $("#file-label").text('Choose File');
+
+        })
+
+        function appendResult(result) {
+            $("#result").html(`
+            <div class="row">
+                <div class="col-12 "> 
+                    <div class="container">
+                        <!-- NavTabs -->
+                        <div class="nav nav-tabs dash-form-area d-lg-flex justify-content-between align-items-center mb-3"
+                        id="myTabs">
+                        <div class="nav-item">
+                            <a class="nav-link active r-dash-active" id="tab1" data-bs-toggle="tab" href="#content1">
+                                Summary
+                            </a>
+                        </div>
+                        <div class="nav-item">
+                            <a class="nav-link r-dash-active" id="tab2" data-bs-toggle="tab" href="#content2">
+                                Transcript
+                            </a>
+                        </div>
+                        <div class="nav-item">
+                            <a class="nav-link r-dash-active" id="tab3" data-bs-toggle="tab" href="#content3">
+                                Video Details
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Tab Content -->
+                    <div class="tab-content mt-2">
+                        <div class="tab-pane fade show active" id="content1">
+                            <div class="video-result-outer mb-3">
+                                <div class="col-12 fs-16">
+                                    <span class="fs-16">Title:</span>
+                                    <span class="fw-bold fs-16 text-black">
+                                        ${result.title}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="video-result-outer">
+                                <div class="col-12 fs-16 fw-normal text-muted" id="video-summary">
+                                        ${result.summary}
+                                </div>
+                                <div class="text-end">
+                                    <button onclick="copyText('video-summary')" class="btn-login">
+                                        Copy
+                                    </button> 
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="content2">
+                        <div class="video-result-outer mb-3">
+                            <div class="col-12 fs-16">
+                                <span class="fs-16">Title:</span>
+                                <span class="fw-bold fs-16 text-black">
+                                    ${result.title}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="video-result-outer">
+                            <div class="col-12 fs-16 fw-normal text-muted mb-3"  id="video-transcript">
+                                    ${result.transcription}
+                            </div>
+                            <div class="text-end">
+                                <button onclick="copyText('video-transcript')" class="btn-login">
+                                    Copy
+                                </button>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="content3">
+                    <div class="video-result-outer">
+                        <div class="col-12 fs-16 fw-normal text-muted">
+                            <div class="col-12 fs-16 mb-3">
+                                <span class="fs-16">Title:</span>
+                                <span class="fw-bold fs-16 text-black">
+                                    ${result.title}
+                                </span>
+                            </div>
+                            <div class="col-12 fs-16 mb-3">
+                                <span class="fs-16">Date Added:</span>
+                                <span class="fw-bold fs-16 text-black">
+                                    ${result.created_at}
+                                </span>
+                            </div>
+                            <div class="col-12 fs-16 mb-3">
+                                <span class="fs-16">Video duration: </span>
+                                <span class="fw-bold fs-16 text-black">
+                                    ${result.duration}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+`)
+        }
+    });
+
+    function copyText(id) {
+        // Get the text content from the paragraph
+        var textToCopy = document.getElementById(id).innerText;
+
+        // Create a textarea element to hold the text temporarily
+        var textarea = document.createElement("textarea");
+        textarea.value = textToCopy;
+
+        // Append the textarea to the body
+        document.body.appendChild(textarea);
+
+        // Select the text in the textarea
+        textarea.select();
+
+        // Copy the selected text to the clipboard
+        document.execCommand("copy");
+
+        // Remove the textarea from the DOM
+        document.body.removeChild(textarea);
+
+        // Provide some visual feedback (you can customize this part)
+        successToast("Text Copied");
+    }
+</script>
+{% endblock javascript %}

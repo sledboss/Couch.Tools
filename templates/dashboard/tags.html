@@ -1,0 +1,116 @@
+{% extends "dashboard-index.html" %}
+{% load static %}
+{% block title %}{{request.user.user_name}} / Tags{% endblock title %}
+{% block content %}
+<div class="container dash-side-outer per-h-100">
+    <div class="row sticky-top bg-white mb-3 py-2">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="fs-32 fw-600">
+                Tags 🏷️
+            </div>
+            <div class="d-flex align-itens-center">
+                <span class="text-truncate me-2">{{user.user_name}}</span>
+                <span>
+                    <a href="{% url 'dashboard:accounts' %}">
+                        <img src="{% static "imgs/user-ico.png" %}" class="dash-nav-user" alt="">
+                    </a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row dash-form-area mb-3">
+            <div class="col-12 col-md-10 ">
+
+                <h5 class="fw-400 fs-20 mb-3">
+                    Search Tags
+                </h5>
+                <div class="">
+                    <label for="" class="form-label d-none">
+                    </label>
+                    <div class="container-fluid">
+                        <div class="row align-items-center">
+                            <div class="col-12 col-lg-8 mb-3 d-flex align-items-center bg-white form-control border-0">
+                                <input type="text" class="form-control me-2 border-0 ps-0" id="tagSearchInput"
+                                    aria-describedby="" name="name"
+                                    placeholder="Search for your previously tagged videos" />
+                                <span class="col">
+                                    <button class="outline-0 border-0 background-transparent p-0 ">
+                                        <div class="bg-white">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M18.5 18.5L22 22M21 11.5C21 6.25329 16.7467 2 11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21C16.7467 21 21 16.7467 21 11.5Z"
+                                                    stroke="#7A7676" stroke-width="1.5" stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </svg>
+                                        </div>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid p-0">
+            <div class="row video-cards-outer">
+                {% for tag in tags %}
+                <div class="container-fluid mb-3">
+                    <a href="{% url "dashboard:tag_videos" tag.id %}" class="row align-items-center">
+                        <div
+                            class="col-12 col-md-4 mb-3 d-flex align-items-center justify-content-center justify-content-lg-start">
+                            <div class="video-tag-pills fs-14 fw-600 me-2 mb-0 fs-30">
+                                {{tag.name}}
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4 mb-3 px-0 d-flex align-items-center justify-content-center">
+                            <h4 class="fs-20 fw-normal text-center">{{tag.transcription_count}} saved videos</h4>
+                        </div>
+                        <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
+                            <div class="video-container-similar mb-3">
+                                <img src="https://sapphireassociate.com/wp-content/uploads/2022/04/property-house.jpg"
+                                    alt="" class="img-fluid video-player">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+{% block javascript %}
+<script>
+    window.onload = function () {
+        var element = document.getElementById('pagetags');
+        if (element) {
+            element.classList.add('a-sidenav-active');
+        }
+    };
+</script>
+<script>
+    $(document).ready(function () {
+        // Handle keyup event on the tag search input
+        $('#tagSearchInput').on('keyup', function () {
+            // Get the tag search input value
+            var searchValue = $(this).val().toLowerCase();
+
+            // Filter tags based on the search value
+            $('.video-cards-outer .container-fluid').each(function () {
+                var tagName = $(this).find('.video-tag-pills').text().toLowerCase();
+
+                // Show or hide the tag based on the search result
+                if (tagName.includes(searchValue)) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        });
+    });
+</script>
+{% endblock javascript %}

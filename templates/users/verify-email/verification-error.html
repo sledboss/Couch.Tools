@@ -1,0 +1,33 @@
+{% extends "auth-index.html" %}
+{% load static %}
+
+{% block title %}Invalid link{% endblock title %}
+
+{% block content %}
+
+<div class="container-fluid main-content">
+    <div class="row min-h-100 d-flex justify-content-center align-items-center">
+        <div class="col-12 col-md-8 col-xl-5">
+            <div class="col-12 text-center mb-3">
+                <a href="{% url 'pages:home' %}"> <img src="{% static 'imgs/logo-white.png' %}" class="logo" alt="" /></a>
+            </div>
+            <div class="form mb-5 mt-5">
+                <h5 class="text-center big-heading">Invalid link</h5>
+                <p class="card-text text-center mb-2">
+                    Either the link is expired or invalid
+                </p>
+            </div>
+        </div>
+    </div>
+    <img class="abs-tl img-fluid" src="{% static 'imgs/top-left.png' %}" alt="" />
+
+    <img class="abs-bl img-fluid" src="{% static 'imgs/bottom-left.png' %}" alt="" />
+
+    <div>
+        <img class="abs-tr img-fluid" src="{% static 'imgs/top-right.png' %}" alt="" />
+        <img class="abs-tr img-fluid" src="{% static 'imgs/top-on-right.png' %}" alt="" />
+    </div>
+    <img class="abs-br img-fluid" src="{% static 'imgs/bottom-right.png' %}" alt="" />
+    <img class="abs-vector-lines" src="{% static 'imgs/vector-lines.png' %}" alt="" />
+</div>
+{% endblock content %}

@@ -1,0 +1,197 @@
+{% extends "dashboard-index.html" %}
+{% load static %}
+
+{% block title %}{{request.user.user_name}} / Videos{% endblock title %}
+
+{% block content %}
+<div class="container dash-side-outer per-h-100">
+    <div class="row sticky-top bg-white mb-3 py-2">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="fs-32 fw-600">
+                Welcome,
+                <span class="text-purple">{{user.user_name}}</span>
+            </div>
+            <div class="d-flex align-itens-center">
+                <span class="text-truncate me-2">{{user.user_name}}</span>
+                <span>
+                    <a href="{% url 'dashboard:accounts' %}"><img src="{% static "imgs/user-ico.png" %}"
+                            class="dash-nav-user" alt=""></a>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row dash-form-area mb-3">
+            <div class="col-12 col-md-10 ">
+
+                <h5 class="fw-400 fs-20 mb-3">
+                    Search videos
+                </h5>
+                <div class="">
+                    <label for="" class="form-label d-none">
+                    </label>
+                    <div class="container-fluid">
+                        <div class="row align-items-center">
+                            <div class="col-12 col-lg-8 mb-3 d-flex align-items-center bg-white form-control border-0">
+                                <input type="text" class="form-control me-2 border-0 ps-0" id="searchInput" name="title"
+                                    aria-describedby="" placeholder="Search for your previously summarised videos" />
+                                <span class="col">
+                                    <button type="button" class="outline-0 border-0 background-transparent p-0 ">
+                                        <div class="bg-white">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M18.5 18.5L22 22M21 11.5C21 6.25329 16.7467 2 11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21C16.7467 21 21 16.7467 21 11.5Z"
+                                                    stroke="#7A7676" stroke-width="1.5" stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </svg>
+                                        </div>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid p-0">
+            <div class="row video-cards-outer">
+                {% comment %} one card {% endcomment %}
+                <!-- Modal -->
+                <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header d-none">
+                                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <h3 class="text-center">
+                                    Do you really want to delete this video?
+                                </h3>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" data-bs-dismiss="modal" class="btn btn-light">Cancel</button>
+                                <form action="{% url "dashboard:video_delete" %}" id="deleteForm" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="video_id">
+                                    <button type="submit" type="button" class="btn btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% for data in data %}
+                <div class="row mb-3">
+                    <div class="container-fluid">
+                        <div class="row card-res-outer">
+                            <div class="dropdown text-end">
+                                <button class="btn-play-text" type="button" id="dropdownMenuButton1"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <h4>
+                                        ...
+                                    </h4>
+                                </button>
+
+                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                    <li>
+                                        <button type="button" class="btn btn-danger dropdown-item text-center"
+                                            data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                            onclick="prepareDeleteForm({{data.id}})">
+                                            Delete
+                                            <span class="ms-2">
+                                                <i class="fa-solid fa-trash" style="color: #7a328b;">
+                                                </i>
+                                            </span>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="col-12 col-md-8 mb-3 px-0">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <div class="col-12 col-md-5 ps-md-0">
+                                            <a href="{% url "dashboard:video_detail" data.id %}"
+                                                class="video-container-similar mb-3">
+                                                <img src="{{data.image.url}}" alt="" class="img-fluid video-player">
+                                            </a>
+                                        </div>
+                                        <div class="col-12 col-md-6 ps-md-0">
+                                            <h4 class="fs-20 fw-normal">{{data.title}}
+                                            </h4>
+                                            <div class="col-12 mb-2">
+                                                <span
+                                                    class="fs-16 fw-normal text-muted">{{data.created_at|date:"j F, Y"}}
+                                                </span>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4 mb-3 d-flex align-items-center justify-content-end">
+                                <div class="d-flex flex-wrap">
+                                    {% for tag in data.tags.all %}
+                                    <div class="video-tag-pills fs-14 fw-600 me-2">
+                                        {{tag.name}}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock content %}
+
+{% block javascript %}
+<script>
+    function prepareDeleteForm(videoId) {
+        // Set the value of the hidden input in the form
+        $("#deleteForm input[name='video_id']").val(videoId);
+    }
+    // When the modal is hidden, reset the form's action attribute
+    $('#exampleModal').on('hidden.bs.modal', function () {
+        $("#deleteForm input[name='video_id']").val('');
+    });
+
+    window.onload = function () {
+        var element = document.getElementById('pagevideos');
+        if (element) {
+            element.classList.add('a-sidenav-active');
+        }
+    };
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        // Handle keyup event on the search input
+        $('#searchInput').on('keyup', function () {
+            // Get the search input value
+            var searchValue = $(this).val().toLowerCase();
+
+            // Filter videos based on the search value
+            $('.video-cards-outer .row').each(function () {
+                var title = $(this).find('.fs-20').text().toLowerCase();
+
+                // Show or hide the video card based on the search result
+                if (title.includes(searchValue)) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        });
+    });
+</script>
+{% endblock javascript %}

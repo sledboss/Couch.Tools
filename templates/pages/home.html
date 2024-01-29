@@ -1,0 +1,656 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+<div class="home-start px-lg-5">
+   <img class="abs-tl-1 img-fluid" src="{% static 'imgs/top-left.png' %}" alt="" />
+   <img class="abs-bl-1 img-fluid" src="{% static 'imgs/bottom-left.png' %}" alt="" />
+   <div>
+      <img class="abs-tr-1 img-fluid" src="{% static 'imgs/top-right.png' %}" alt="" />
+      <img class="abs-tr-1 img-fluid" src="{% static 'imgs/top-on-right.png' %}" alt="" />
+   </div>
+   <img class="abs-br-1 img-fluid" src="{% static 'imgs/bottom-right.png' %}" alt="" />
+   <img class="abs-vector-lines-1" src="{% static 'imgs/vector-lines.png' %}" alt="" />
+   <div class="container-fluid">
+      <div class="row min-h-100 align-items-center py-3">
+         <div class="col-12 col-md-8 text-white">
+            <div class="fs-70 fw-600">
+               <h3 class="fs-32 fw-300 text-muted mb-0">
+                  Have you ever wanted to..
+               </h3>
+               <h1 class="d-lg-flex fs-70">
+                  <i> have your</i>
+                  <span>
+                     <h1 class="purple-outline-pill text-center text-purple tr-7 fs-70 ms-3 mb-0">
+                        Lecture
+                     </h1>
+                  </span>
+               </h1>
+               <h1 class="fs-70 mb-4">
+                  <i>videos summarized within <br /> seconds?</i>
+               </h1>
+               <p class="fs-24 fw-400 fst-italic">
+                  Time is money. So spend some money to get back your time. Revolutionize your learning with AI powered
+                  Couch.Tools to generate a transcript and convert any video into notes, giving you an entire summary of
+                  the content. You can say goodbye to long boring YouTube explanations, you’ll never have to watch
+                  another
+                  lecture video again.
+               </p>
+            </div>
+            <div class="mb-70">
+               <a href="{% url 'dashboard:dashboard' %}">
+                  <button class="btn-login fs-24 fw-600 fst-italic me-2 col-lg-4">
+                     Try for Free
+                  </button>
+                  <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                     <rect x="1" y="1" width="62" height="62" rx="31" fill="#933AA2" />
+                     <rect x="1" y="1" width="62" height="62" rx="31" stroke="#933AA2" stroke-width="2" />
+                     <path
+                        d="M37.2583 33.3575L36.601 25.8438M36.601 25.8438L29.0872 26.5011M36.601 25.8438L26.3164 38.1005"
+                        stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+               </a>
+            </div>
+         </div>
+         <div class="col-12 col-md-4 text-white text-center d-none d-md-block">
+            <svg width="252" height="379" class="img-fluid" viewBox="0 0 252 379" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+               <g clip-path="url(#clip0_316_3740)">
+                  <path
+                     d="M72.0418 14.626C71.797 13.1169 71.1611 11.6983 70.1975 10.5115C69.2338 9.32466 67.9761 8.41097 66.5495 7.86144C61.3277 5.83811 39.7016 3.59263 39.7016 3.59263C39.7016 3.59263 18.07 1.39153 12.5448 2.29898C11.0358 2.54377 9.61722 3.17959 8.43039 4.14315C7.24356 5.1067 6.32985 6.36435 5.78027 7.79087C3.16344 17.1701 1.02229 31.6527 2.37111 41.0571C2.6159 42.5661 3.25173 43.9847 4.21528 45.1715C5.17883 46.3583 6.43649 47.272 7.863 47.8216C13.0844 49.8449 34.7109 52.0904 34.7109 52.0904C34.7109 52.0904 56.3375 54.336 61.8631 53.4286C63.3721 53.1838 64.7907 52.5479 65.9775 51.5844C67.1643 50.6208 68.078 49.3632 68.6276 47.9367C71.3343 38.5535 73.3725 24.0692 72.0413 14.6264L72.0418 14.626Z"
+                     fill="#933AA2" />
+                  <path d="M29.2218 37.516L48.2415 28.9875L31.3798 16.733L29.2218 37.516Z" fill="white" />
+               </g>
+               <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M231.056 217.749C232.11 218.152 232.638 219.333 232.235 220.387L230.775 224.205L231.412 224.448C237.034 226.597 239.849 232.897 237.7 238.519L227.485 265.241C225.335 270.864 219.036 273.679 213.413 271.53L187.964 261.801C182.341 259.652 179.526 253.352 181.675 247.73L191.89 221.007C194.04 215.385 200.34 212.57 205.962 214.719L206.598 214.962L208.057 211.145C208.46 210.091 209.642 209.563 210.696 209.966C211.75 210.369 212.278 211.55 211.875 212.604L210.416 216.422L226.958 222.745L228.417 218.928C228.82 217.874 230.001 217.346 231.056 217.749ZM224.078 249.355C223.675 250.409 222.494 250.937 221.44 250.534L206.17 244.697C205.116 244.294 204.588 243.112 204.991 242.058C205.394 241.004 206.575 240.476 207.629 240.879L222.899 246.716C223.953 247.119 224.481 248.301 224.078 249.355ZM225.331 240.354C226.385 240.757 227.566 240.229 227.969 239.175C228.372 238.121 227.845 236.939 226.79 236.536L211.521 230.699C210.466 230.296 209.285 230.824 208.882 231.878C208.479 232.932 209.007 234.114 210.061 234.517L225.331 240.354ZM220.186 259.535C219.783 260.589 218.602 261.117 217.548 260.714L202.278 254.876C201.224 254.473 200.696 253.292 201.099 252.238C201.502 251.184 202.683 250.656 203.738 251.059L219.007 256.896C220.062 257.299 220.589 258.48 220.186 259.535ZM204.428 230.176C203.891 231.581 202.316 232.285 200.911 231.748C199.505 231.211 198.801 229.636 199.339 228.23C199.876 226.824 201.451 226.121 202.856 226.658C204.262 227.195 204.966 228.77 204.428 230.176ZM197.019 241.928C198.425 242.465 200 241.761 200.537 240.356C201.074 238.95 200.37 237.375 198.965 236.838C197.559 236.3 195.984 237.004 195.447 238.41C194.91 239.815 195.614 241.39 197.019 241.928ZM196.645 250.536C196.108 251.941 194.533 252.645 193.128 252.108C191.722 251.57 191.018 249.995 191.556 248.59C192.093 247.184 193.668 246.48 195.073 247.018C196.479 247.555 197.183 249.13 196.645 250.536Z"
+                  fill="#933AA2" />
+               <path
+                  d="M138.259 129.682C127.472 128.492 120.073 134.286 120.261 143.605C120.305 145.803 121.49 148.605 123.119 149.994C125.438 151.969 128.219 150.659 130.484 148.784C136.357 143.922 138.393 137.539 138.259 129.682ZM174.814 171.076C180.209 167.999 180.887 160.163 188.845 159.971C188.284 161.597 188.116 162.686 187.581 163.546C181.673 173.028 175.777 182.522 169.69 191.89C168.692 193.424 166.804 195.345 165.296 195.373C162.522 195.425 162.141 192.725 161.926 190.324C161.254 182.859 160.488 175.402 159.754 167.893C164.236 168.434 164.236 168.434 167.27 180.749C177.296 159.726 166.867 136.387 144.751 130.997C144.337 133.223 143.994 135.447 143.501 137.638C142.051 144.088 138.974 149.504 133.474 153.415C129.423 156.295 125.096 157.204 120.636 154.815C116.045 152.356 114.961 147.973 115.206 143.119C115.737 132.603 122.484 125.352 133.009 123.922C134.307 123.746 135.578 123.365 137.313 122.978C134.105 110.038 127.855 99.3657 117.044 92.0335C100.376 80.7299 85.4195 89.6522 77.349 101.233C76.3514 102.666 75.6211 104.283 74.2393 106.761C73.2693 102.41 74.7401 99.6027 76.1806 96.8919C81.8701 86.1863 95.3579 79.6099 107.352 81.6146C115.028 82.8982 121.6 86.3752 127.019 91.9203C134.989 100.078 140.621 109.57 143.057 120.821C143.296 121.928 143.607 123.019 143.975 124.476C154.002 127.64 163.362 131.987 169.544 141.282C175.58 150.357 174.674 160.68 174.814 171.076Z"
+                  fill="url(#paint0_linear_316_3740)" />
+               <rect x="41" y="346" width="77" height="33" rx="4" fill="#933AA2" />
+               <path
+                  d="M55.548 367H53.476L55.044 357.06H57.116L55.548 367ZM60.4603 367.182C58.8923 367.182 58.0802 366.286 58.3463 364.69L58.9062 361.204H57.7163L57.9403 359.776H59.1303L59.4943 357.48H61.4543L61.0903 359.776H62.7283L62.5043 361.204H60.8663L60.3063 364.69C60.1943 365.376 60.5023 365.642 61.1323 365.642C61.4263 365.642 61.6923 365.572 61.8463 365.502L61.6083 367C61.3283 367.112 60.8522 367.182 60.4603 367.182ZM63.9983 360.994L64.1663 359.972C65.0203 359.972 65.4963 359.762 65.5803 359.034L65.6363 358.6H64.5723L64.9083 356.472H67.1343L66.7703 359.062C66.5743 360.476 65.6783 360.994 63.9983 360.994ZM69.5914 367.182C67.7854 367.182 66.6514 366.272 66.6934 364.718H68.5274C68.5134 365.46 69.0174 365.796 69.6474 365.796C70.3194 365.796 70.6554 365.572 70.7254 365.096C70.8094 364.536 70.5434 364.27 69.5774 364.018C67.9534 363.584 67.2114 362.8 67.4074 361.47C67.5754 360.406 68.5274 359.594 70.2074 359.594C71.9294 359.594 73.0774 360.462 72.9934 361.904H71.1874C71.2014 361.274 70.8094 360.952 70.1934 360.952C69.6054 360.952 69.2834 361.176 69.2274 361.568C69.1294 362.1 69.3814 362.338 70.2914 362.604C72.1674 363.122 72.7834 363.878 72.5874 365.194C72.3914 366.454 71.2854 367.182 69.5914 367.182ZM79.9125 367.182C77.7425 367.182 76.4685 365.642 76.7765 363.402L76.8745 362.716C77.1545 360.742 78.4285 359.594 80.3465 359.594C82.6425 359.594 83.7625 361.26 83.3145 363.822H78.6525C78.5125 365.026 79.0165 365.698 79.9265 365.698C80.6125 365.698 81.0465 365.348 81.2145 364.802H83.1325C82.7685 366.216 81.7465 367.182 79.9125 367.182ZM78.8345 362.576H81.5785C81.5925 361.582 81.1305 361.064 80.3185 361.064C79.4925 361.064 79.0165 361.582 78.8345 362.576ZM86.3601 367.182C85.0861 367.182 84.1061 366.258 84.3301 364.802C84.5121 363.654 85.2961 363.038 86.7521 362.842L88.9361 362.534L89.0061 362.128C89.1321 361.372 88.6981 361.036 88.0821 361.036C87.4381 361.036 87.0741 361.302 86.9061 361.876H85.0861C85.3941 360.434 86.4161 359.594 88.1661 359.594C90.0141 359.594 91.1341 360.616 90.8541 362.338L90.1121 367H88.3481L88.4181 366.188C87.9701 366.804 87.2701 367.182 86.3601 367.182ZM87.0741 365.74C87.9281 365.74 88.4741 365.292 88.6141 364.606L88.7401 363.836L87.1021 364.046C86.5701 364.116 86.2761 364.396 86.2201 364.802C86.1081 365.418 86.5421 365.74 87.0741 365.74ZM94.6656 367.182C92.8596 367.182 91.7256 366.272 91.7676 364.718H93.6016C93.5876 365.46 94.0916 365.796 94.7216 365.796C95.3936 365.796 95.7296 365.572 95.7996 365.096C95.8836 364.536 95.6176 364.27 94.6516 364.018C93.0276 363.584 92.2856 362.8 92.4816 361.47C92.6496 360.406 93.6016 359.594 95.2816 359.594C97.0036 359.594 98.1516 360.462 98.0676 361.904H96.2616C96.2756 361.274 95.8836 360.952 95.2676 360.952C94.6796 360.952 94.3576 361.176 94.3016 361.568C94.2036 362.1 94.4556 362.338 95.3656 362.604C97.2416 363.122 97.8576 363.878 97.6616 365.194C97.4656 366.454 96.3596 367.182 94.6656 367.182ZM100.918 369.38H98.9162L100.134 366.93L98.8042 359.776H100.792L101.422 364.83L103.69 359.776H105.692L100.918 369.38Z"
+                  fill="#1D1B36" />
+               <path d="M70.917 302L54.6954 310.709L62.2966 312.479L65.5546 319.613L70.917 302Z" fill="#933AA2"
+                  stroke="#933AA2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+               <defs>
+                  <linearGradient id="paint0_linear_316_3740" x1="77.2013" y1="87.7391" x2="174.244" y2="180.571"
+                     gradientUnits="userSpaceOnUse">
+                     <stop stop-color="#C090CD" stop-opacity="0.19" />
+                     <stop offset="1" stop-color="#AE6FBE" />
+                  </linearGradient>
+                  <clipPath id="clip0_316_3740">
+                     <rect width="71" height="49.3913" fill="white" transform="translate(5.10095) rotate(5.92789)" />
+                  </clipPath>
+               </defs>
+            </svg>
+         </div>
+      </div>
+   </div>
+</div>
+<div class="container-fluid bg-theme-2">
+   <div class="container">
+      <div class="row min-h-100  align-items-center py-100">
+         <div class="container">
+            <div class="row mb-100 align-items-center">
+               <div class="col-12 col-md-6 d-flex justify-content-center">
+                  <div>
+                     <h1 class="fst-italic fs-40 fw-600">
+                        Watching Lecture and Information Videos is <span class="text-purple">
+                           Boring -
+                        </span> <br /> We Know.
+                     </h1>
+                  </div>
+               </div>
+               <div class="col-12 col-md-6 d-flex justify-content-center">
+                  <p class="fs-18 fw-600 fst-italic">
+                     Couch.Tools simplifies learning: Just paste your video link,<br /> and watch as it transcribes the
+                     content. Our AI then<br /> summarizes the key points, providing you with a digestible
+                     <br />overview
+                     instantly.
+                  </p>
+               </div>
+            </div>
+            <div class="row align-items-center">
+               <div class="col-12 col-lg-8 position-relative mb-sm-100">
+                  <img src="{% static "imgs/man.png" %}" class="img-fluid" alt="man">
+                  <img src="{% static "imgs/man-ico.png" %}" class="man-ico" alt="man-ico">
+               </div>
+               <div class="col-12 col-lg-4 d-flex justify-content-center">
+                  <div class="d-none">
+                     <img src="{% static "imgs/group5.png" %}" class="img-fluid" alt="">
+                     <img src="{% static "imgs/frame32.png" %}" class="img-fluid" alt="">
+                  </div>
+                  <div class="col-12">
+                     <div class="purple-outline-pill tr-4 tr-pill fs-18 fw-600 text-center ms-4 fst-italic">
+                        Paste URL
+                     </div>
+                     <div class="purple-outline-pill tr-4 tr-pill fs-18 fw-600 text-center fst-italic">
+                        AI gives you a Transcription of the Video <br /> Word for Word and...
+                     </div>
+                     <div class="purple-outline-pill tr-pill fs-18 fw-600 text-center ms-3 fst-italic">
+                        Creates a Summary of <br /> Key Points
+                     </div>
+                     <div class="purple-outline-pill tr6 tr-pill fs-18 fw-600 text-center fst-italic">
+                        Export The Text in a Variety of Formats
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<div class="container mb-sm-100" id="features">
+   <div class="row  align-items-center how-it-works py-100 ">
+
+      <div>
+         <h1 class="text-center fs-56 fw-600 fst-italic d-flex justify-content-center align-items-center text-white">
+            How it
+            <div class="purple-outline-pill text-purple tr19 ms-3">Works</div>
+         </h1>
+         <div class="d-flex justify-content-center mb-100">
+            <div class="mb-3 col-12 col-md-7 d-flex justify-content-between ">
+               <img src="{% static "imgs/star.png" %}" alt="">
+               <img src="{% static "imgs/star.png" %}" alt="">
+            </div>
+         </div>
+         <div class="container-fluid">
+            <div class="row mb-100">
+               <div class="col-12 col-lg-6 my-1 mb-sm-100">
+                  <div class="how-it-works-card position-relative">
+                     <div class="number-abs fst-italic fs-92">01</div>
+                     <div class="card-inner-content">
+                        <div class="text-center mb-50">
+                           <svg width="65" height="65" viewBox="0 0 65 65" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                 d="M52.5 45.0535L57.6246 50.178C59.6808 52.2343 59.6808 55.5682 57.6246 57.6244C55.5683 59.6807 52.2344 59.6807 50.1781 57.6244L45.0536 52.5M5.83337 28.5C5.83337 15.9815 15.9816 5.83333 28.5 5.83333C41.0185 5.83333 51.1667 15.9815 51.1667 28.5C51.1667 41.0185 41.0185 51.1667 28.5 51.1667C15.9816 51.1667 5.83337 41.0185 5.83337 28.5Z"
+                                 stroke="#933AA2" stroke-width="1.5" stroke-linecap="round" />
+                           </svg>
+                        </div>
+                        <h3 class="text-center mb-3 fst-italic text-purple fs-24 fw-600">
+                           <i>Input Video Link</i>
+                        </h3>
+                        <p class="text-center fs-16 fst-italic fw-600 text-muted">
+                           Paste the link to the video you want to study or research.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-12 col-lg-6 my-1">
+                  <div class="how-it-works-card position-relative">
+                     <div class="number-abs fst-italic fs-92">02</div>
+                     <div class="card-inner-content">
+                        <div class="text-center mb-50">
+                           <svg width="65" height="64" viewBox="0 0 65 64" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                 d="M41.4111 40.911C29.1076 53.2145 15.1441 59.1989 10.2227 54.2775C5.30133 49.3561 11.2857 35.3925 23.5892 23.089C35.8926 10.7855 49.8561 4.8011 54.7775 9.72251C59.6989 14.6439 53.7146 28.6075 41.4111 40.911Z"
+                                 stroke="#933AA2" stroke-width="1.5" />
+                              <path
+                                 d="M41.4108 23.089C53.7143 35.3925 59.6987 49.3561 54.7773 54.2775C49.8559 59.1989 35.8924 53.2145 23.5889 40.911C11.2854 28.6075 5.30109 14.6439 10.2225 9.72248C15.1439 4.80107 29.1074 10.7855 41.4108 23.089Z"
+                                 stroke="#933AA2" stroke-width="1.5" />
+                              <path
+                                 d="M37.8333 32C37.8333 34.9455 35.4455 37.3333 32.5 37.3333C29.5545 37.3333 27.1667 34.9455 27.1667 32C27.1667 29.0545 29.5545 26.6667 32.5 26.6667C35.4455 26.6667 37.8333 29.0545 37.8333 32Z"
+                                 stroke="#933AA2" stroke-width="1.5" />
+                           </svg>
+                        </div>
+                        <h3 class="text-center mb-3 fst-italic text-purple fs-24 fw-600">
+                           <i>AI Transcribes Video</i>
+                        </h3>
+                        <p class="text-center fs-16 fst-italic fw-600 text-muted">
+                           Our advanced AI technology transcribes the speech within <br /> the video accurately in under
+                           a minute.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="row mb-100">
+               <div class="col-12 col-lg-6 my-1 mb-sm-100">
+                  <div class="how-it-works-card position-relative">
+                     <div class="number-abs fst-italic fs-92">03</div>
+                     <div class="card-inner-content">
+                        <div class="text-center mb-50">
+                           <svg width="65" height="64" viewBox="0 0 65 64" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                 d="M32.5 45.3333V56M32.5 56H40.5M32.5 56H24.5M59.1667 45.3333H5.83337M43.1667 21.3333L21.8334 21.3333M32.5 32H21.8334M56.5 45.3333V18.6667C56.5 12.7756 51.7244 8 45.8334 8H19.1667C13.2757 8 8.50004 12.7756 8.50004 18.6667V45.3333H56.5Z"
+                                 stroke="#933AA2" stroke-width="1.5" stroke-linecap="round" />
+                           </svg>
+                        </div>
+                        <h3 class="text-center mb-3 fst-italic text-purple fs-24 fw-600">
+                           <i>Intelligent Summarization</i>
+                        </h3>
+                        <p class="text-center fs-16 fst-italic fw-600 text-muted">
+                           Couch.Tools analyzes the transcript, extracting key points <br /> and summarizing the video's
+                           content critically.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-12 col-lg-6 my-1 ">
+                  <div class="how-it-works-card position-relative">
+                     <div class="number-abs fst-italic fs-92">04</div>
+                     <div class="card-inner-content">
+                        <div class="text-center mb-50">
+                           <svg width="65" height="64" viewBox="0 0 65 64" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                 d="M53.8334 58.6667H13.8334C9.4151 58.6667 5.83337 55.085 5.83337 50.6667V13.3333C5.83337 8.91506 9.4151 5.33334 13.8334 5.33334H40.5C44.9183 5.33334 48.5 8.91507 48.5 13.3333V21.3333M53.8334 58.6667C50.8879 58.6667 48.5 56.2789 48.5 53.3333V21.3333M53.8334 58.6667C56.7789 58.6667 59.1667 56.2789 59.1667 53.3333V26.6667C59.1667 23.7212 56.7789 21.3333 53.8334 21.3333H48.5M16.5 18.6667H37.8334M16.5 32H37.8334M16.5 45.3333H27.1667"
+                                 stroke="#933AA2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                           </svg>
+                        </div>
+                        <h3 class="text-center mb-3 fst-italic text-purple fs-24 fw-600">
+                           <i>Instant Insights</i>
+                        </h3>
+                        <p class="text-center fs-16 fst-italic fw-600 text-muted">
+                           Receive the full transcript and concise summary, enabling <br /> you to grasp the essence of
+                           the video without spending <br /> valuable time watching it.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="d-flex justify-content-center mb-32">
+               <div class="purple-outline-pill fs-24 p-8-40 fs-24 text-white text-center fw-400">
+                  For education institutions or organization packages contact us at <br /> business@couch.tools or on
+                  our
+                  support page 🚀
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="container" id="pricing">
+         <div class="row min-h-100 align-items-center">
+            <div class="mb-50">
+               <h1 class="text-center fs-56 text-white fw-600 fst-italic">
+                  Subscription Packages
+               </h1>
+            </div>
+            <div class="container-fluid">
+               <div class="row align-items-stretch">
+                  <div class="col-12 col-md-6 d-flex justify-content-center mb-sm-100">
+                     <div class="sub-card">
+                        <div class="col-12">
+                           <h3 class="fs-32 fw-400 text-white mb-3">
+                              Premium
+                           </h3>
+                           <div class="mb-70">
+                              <h3 class="fs-48 text-white fst-italic">
+                                 $12.99 <span class="fs-16">(monthly subscription)</span>
+                              </h3>
+                           </div>
+                           <div>
+                              <div class="container-fluid">
+                                 <div class="row">
+                                    <div class="col-12 mb-32">
+                                       <span>
+                                          <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                             <path
+                                                d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                          </svg>
+                                       </span>
+                                       <span class="fs-22 text-white fw-400">
+                                          Technical Support
+                                       </span>
+                                    </div>
+                                    <div class="col-12 mb-32">
+                                       <span>
+                                          <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                             <path
+                                                d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                          </svg>
+                                       </span>
+                                       <span class="fs-22 text-white fw-400">
+                                          Unlimited Transcriptions
+                                       </span>
+                                    </div>
+                                    <div class="col-12 mb-32">
+                                       <span>
+                                          <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                             <path
+                                                d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                          </svg>
+                                       </span>
+                                       <span class="fs-22 text-white fw-400">
+                                          Cloud transcription storage
+                                       </span>
+                                    </div>
+                                    <div class="col-12 mb-70">
+                                       <span>
+                                          <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                             <path
+                                                d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                          </svg>
+                                       </span>
+                                       <span class="fs-22 text-white fw-400">
+                                          Access to future updates
+                                       </span>
+                                    </div>
+                                    <div class="col-12 text-center">
+                                       <a type="button" style="text-decoration:none !important;"
+                                          href="{% url 'subscriptions:checkout' 'price_1OUPUPHizDHn8BHXLUsxyoFv' %}"
+                                          class="btn-buy-now col-8 fst-italic fw-600">
+                                          Buy now
+                                       </a>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-12 col-md-6 d-flex justify-content-center mb-sm-100">
+                     <div class="sub-card pb-0 position-relative">
+                        <span class="r-badge">
+                           <div class="position-relative">
+                              <img src="{% static "imgs/badge.png" %}" class="" alt="badge">
+                              <div class="text-center badge-text fst-italic">
+                                 <h4 class="fs-24 fw-600 mb-0">
+                                    20%
+                                 </h4>
+                                 <h3 class="fs-16">
+                                    off
+                                 </h3>
+                              </div>
+                           </div>
+                        </span>
+                        <div class="col-12">
+                           <h3 class="fs-32 fw-400 text-white mb-3">
+                              Premium - Student
+                           </h3>
+                           <div class="mb-70">
+                              <h3 class="fs-48 text-white fst-italic">
+                                 $10.40 <span class="fs-16">(monthly student subscription)</span>
+                              </h3>
+                           </div>
+                           <div>
+                              <div class="container-fluid">
+                                 <div class="row">
+                                    <div class="col-12 mb-32">
+                                       <span>
+                                          <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                             <path
+                                                d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                          </svg>
+                                       </span>
+                                       <span class="fs-22 text-white fw-400">
+                                          Technical Support
+                                       </span>
+                                    </div>
+                                    <div class="col-12 mb-32">
+                                       <span>
+                                          <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                             <path
+                                                d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                          </svg>
+                                       </span>
+                                       <span class="fs-22 text-white fw-400">
+                                          Unlimited Transcriptions
+                                       </span>
+                                    </div>
+                                    <div class="col-12 mb-32">
+                                       <span>
+                                          <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                             <path
+                                                d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                          </svg>
+                                       </span>
+                                       <span class="fs-22 text-white fw-400">
+                                          Cloud transcription storage
+                                       </span>
+                                    </div>
+                                    <div class="col-12 mb-70">
+                                       <span>
+                                          <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                             <path
+                                                d="M17 3.35613C15.5291 2.50528 13.8214 2.01831 12 2.01831C6.47715 2.01831 2 6.49546 2 12.0183C2 17.5412 6.47715 22.0183 12 22.0183C17.5228 22.0183 22 17.5412 22 12.0183C22 10.787 21.7775 9.60765 21.3704 8.51831M7 10.0183L10.5264 12.8394C11.3537 13.5013 12.5536 13.4031 13.2624 12.6156L21 4.01831"
+                                                stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                          </svg>
+                                       </span>
+                                       <span class="fs-22 text-white fw-400">
+                                          Access to future updates
+                                       </span>
+                                    </div>
+                                    <div class="col-12 text-center mb-2">
+                                       <a type="button" style="text-decoration:none !important;"
+                                          href="{% url 'subscriptions:checkout' 'price_1OUPV1HizDHn8BHXaq5jdKWB' %}"
+                                          class="btn-buy-now col-8 fst-italic fw-600">
+                                          Buy now
+                                       </a>
+                                    </div>
+                                    <p class="fs-15 text-white">
+                                       *Must have a valid education institution email
+                                    </p>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="row text-center d-flex justify-content-center mt-md-5 mb-5">
+                  {% comment %} <div class="selected-currency text-white fs-24 fw-600 fst-italic">
+                     Currency selected: <span>AUD</span>
+                  </div> {% endcomment %}
+               </div>
+               <div class="container">
+                  <div class="row align-items-center rev-body">
+                     <div class="col-12 col-lg-5 my-1 d-flex offset-lg-1">
+                        <div>
+                           <h1>
+                              Revolutionize the Way You Study With the <span class="text-purple">
+                                 #1 <br /> AI powered tool.
+                              </span>
+                           </h1>
+                        </div>
+                     </div>
+                     <div class="col-12 col-lg-5 my-1 d-flex justify-content-center offset-lg-1">
+                        <svg width="461" height="291" viewBox="0 0 461 291" fill="none"
+                           xmlns="http://www.w3.org/2000/svg" class="img-fluid">
+                           <rect x="189" width="272" height="272" rx="136" fill="url(#paint0_linear_316_3740)" />
+                           <path d="M306.156 96.6562V75L319.219 64.6875H343.453V185H319.219V96.6562H306.156Z"
+                              fill="url(#paint1_linear_316_3740)" />
+                           <path
+                              d="M288.6 80.48L287.48 85.72H292.28V91.88H286.16L284.84 98H278.44L279.76 91.88H273.12L271.8 98H265.4L266.72 91.88H260.8V85.72H268.04L269.16 80.48H263.36V74.32H270.44L271.72 68.4H278.12L276.84 74.32H283.48L284.76 68.4H291.16L289.88 74.32H294.84V80.48H288.6ZM282.2 80.48H275.56L274.44 85.72H281.08L282.2 80.48Z"
+                              fill="url(#paint2_linear_316_3740)" />
+                           <g filter="url(#filter0_d_316_3740)">
+                              <rect x="36" y="47" width="205" height="205" rx="102.5" fill="#EEE0F0"
+                                 shape-rendering="crispEdges" />
+                              <path
+                                 d="M149.428 99.5603C149.014 99.5603 148.678 99.8961 148.678 100.31C148.678 100.725 149.014 101.06 149.428 101.06V99.5603ZM178.728 158.586C178.728 160.795 180.519 162.586 182.728 162.586C184.938 162.586 186.728 160.795 186.728 158.586C186.728 156.377 184.938 154.586 182.728 154.586C180.519 154.586 178.728 156.377 178.728 158.586ZM149.428 101.06H151.203V99.5603H149.428V101.06ZM154.753 101.06H158.303V99.5603H154.753V101.06ZM161.853 101.06H165.403V99.5603H161.853V101.06ZM168.953 101.06H170.728V99.5603H168.953V101.06ZM170.728 101.06C171.481 101.06 172.215 101.134 172.925 101.274L173.216 99.803C172.411 99.6437 171.579 99.5603 170.728 99.5603V101.06ZM176.979 102.955C178.206 103.776 179.262 104.833 180.084 106.06L181.33 105.226C180.4 103.836 179.203 102.639 177.813 101.708L176.979 102.955ZM181.764 110.114C181.905 110.824 181.978 111.558 181.978 112.31H183.478C183.478 111.46 183.395 110.628 183.236 109.823L181.764 110.114ZM181.978 112.31V114.238H183.478V112.31H181.978ZM181.978 118.095V121.951H183.478V118.095H181.978ZM181.978 125.807V129.664H183.478V125.807H181.978ZM181.978 133.52V137.376H183.478V133.52H181.978ZM181.978 141.232V145.089H183.478V141.232H181.978ZM181.978 148.945V152.801H183.478V148.945H181.978ZM181.978 156.658V158.586H183.478V156.658H181.978Z"
+                                 fill="#933AA2" />
+                              <path
+                                 d="M84.33 135.276C84.33 133.066 82.5391 131.276 80.33 131.276C78.1209 131.276 76.33 133.066 76.33 135.276C76.33 137.485 78.1209 139.276 80.33 139.276C82.5391 139.276 84.33 137.485 84.33 135.276ZM124.453 197.796H122.445V199.296H124.453V197.796ZM118.43 197.796H114.414V199.296H118.43V197.796ZM110.399 197.796H106.384V199.296H110.399V197.796ZM102.368 197.796H98.353V199.296H102.368V197.796ZM94.3377 197.796H92.33V199.296H94.3377V197.796ZM92.33 197.796C91.5777 197.796 90.8434 197.722 90.1336 197.582L89.8425 199.053C90.6476 199.213 91.4794 199.296 92.33 199.296V197.796ZM86.0798 195.902C84.8527 195.08 83.796 194.023 82.9744 192.796L81.728 193.631C82.6586 195.021 83.8553 196.218 85.2454 197.148L86.0798 195.902ZM81.2942 188.743C81.1537 188.033 81.08 187.298 81.08 186.546H79.58C79.58 187.397 79.6634 188.229 79.8227 189.034L81.2942 188.743ZM81.08 186.546V184.41H79.58V186.546H81.08ZM81.08 180.137V175.865H79.58V180.137H81.08ZM81.08 171.592V167.32H79.58V171.592H81.08ZM81.08 163.047V158.775H79.58V163.047H81.08ZM81.08 154.502V150.23H79.58V154.502H81.08ZM81.08 145.957V141.684H79.58V145.957H81.08ZM81.08 137.412V135.276H79.58V137.412H81.08Z"
+                                 fill="#933AA2" />
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                 d="M159.667 195.333C159.208 195.333 158.762 195.385 158.333 195.482V184.667C158.333 183.562 159.229 182.667 160.333 182.667H171.343C172.404 182.667 173.421 183.088 174.172 183.838L178.495 188.162C179.245 188.912 179.667 189.929 179.667 190.99V195.482C179.238 195.385 178.792 195.333 178.333 195.333H177C175.531 195.333 174.148 196.025 173.267 197.2L171.667 199.333C171.037 200.173 170.049 200.667 169 200.667C167.951 200.667 166.963 200.173 166.333 199.333L164.733 197.2C163.852 196.025 162.469 195.333 161 195.333H159.667ZM163.667 191.25C163.252 191.25 162.917 191.586 162.917 192C162.917 192.414 163.252 192.75 163.667 192.75H174.333C174.748 192.75 175.083 192.414 175.083 192C175.083 191.586 174.748 191.25 174.333 191.25H163.667ZM162.917 186.667C162.917 186.253 163.252 185.917 163.667 185.917H169C169.414 185.917 169.75 186.253 169.75 186.667C169.75 187.081 169.414 187.417 169 187.417H163.667C163.252 187.417 162.917 187.081 162.917 186.667ZM182.333 200.333V206.333C182.333 207.99 180.99 209.333 179.333 209.333H158.667C157.01 209.333 155.667 207.99 155.667 206.333V200.333C155.667 198.677 157.01 197.333 158.667 197.333H161.333C161.963 197.333 162.556 197.63 162.933 198.133L165.133 201.067C165.889 202.074 167.074 202.667 168.333 202.667H169.667C170.926 202.667 172.111 202.074 172.867 201.067L175.067 198.133C175.444 197.63 176.037 197.333 176.667 197.333H179.333C180.99 197.333 182.333 198.677 182.333 200.333Z"
+                                 fill="#933AA2" />
+                              <rect x="91" y="88" width="32" height="32" rx="16" fill="#933AA2" />
+                              <path d="M103 109.789L114.04 103.395L103 97V109.789Z" fill="white" />
+                           </g>
+                           <defs>
+                              <filter id="filter0_d_316_3740" x="0" y="15" width="277" height="277"
+                                 filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                 <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                 <feColorMatrix in="SourceAlpha" type="matrix"
+                                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                                 <feOffset dy="4" />
+                                 <feGaussianBlur stdDeviation="18" />
+                                 <feComposite in2="hardAlpha" operator="out" />
+                                 <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" />
+                                 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_316_3740" />
+                                 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_316_3740"
+                                    result="shape" />
+                              </filter>
+                              <linearGradient id="paint0_linear_316_3740" x1="189" y1="272" x2="434.5" y2="-30.5"
+                                 gradientUnits="userSpaceOnUse">
+                                 <stop stop-color="#040B1E" />
+                                 <stop offset="0.942708" stop-color="#933AA2" />
+                              </linearGradient>
+                              <linearGradient id="paint1_linear_316_3740" x1="325" y1="4" x2="325" y2="267"
+                                 gradientUnits="userSpaceOnUse">
+                                 <stop stop-color="white" />
+                                 <stop offset="1" stop-color="white" stop-opacity="0.79" />
+                              </linearGradient>
+                              <linearGradient id="paint2_linear_316_3740" x1="278.5" y1="54" x2="278.5" y2="114"
+                                 gradientUnits="userSpaceOnUse">
+                                 <stop stop-color="white" />
+                                 <stop offset="1" stop-color="white" stop-opacity="0" />
+                              </linearGradient>
+                           </defs>
+                        </svg>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<div class="bg-theme-2 min-h-100 align-items-center d-flex py-2">
+   <div class="container">
+      <div class="row mb-sm-100">
+         <div class="container px-3">
+            <div class="row align-items-center">
+               <div class="reviews-left mb-50 position-relative">
+                  <img src="{% static "imgs/smile-rectangle.png" %}" class="smile" alt="">
+                  <img src="{% static "imgs/star.png" %}" class="star" alt="">
+                  <h3 class="fs-18 text-purple fw-400">
+                     Happy Users
+                  </h3>
+                  <h3 class="fs-40 fw-700 d-flex">
+                     Reviews from our
+                     <div class="purple-outline-pill fw-600 text-purple tr19 ms-3 fs-40 fst-italic">Users</div>
+                  </h3>
+               </div>
+               <div class="col-12 col-lg-6 mb-sm-100">
+                  <div class="container-fluid">
+                     <div class="row">
+                        <div class="col-12 col-lg-9 mb-2 review-top">
+                           <div class="container">
+                              <div class="row">
+                                 <div class="col-3">
+                                    <img src="{% static "imgs/girl-1.jpg" %}" class="user-ico-review" alt="">
+                                 </div>
+                                 <div class="col-9">
+                                    <h3>
+                                       Jessica T.
+                                    </h3>
+                                    <div>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-12 col-lg-9 mb-2 review">
+                           <div class="container">
+                              <div class="row">
+                                 <div class="col-3">
+                                    <img src="{% static "imgs/man-1.jpg" %}" class="user-ico-review" alt="">
+                                 </div>
+                                 <div class="col-9">
+                                    <h3>
+                                       Michael A.
+                                    </h3>
+                                    <div>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-12 col-lg-9 mb-2 review">
+                           <div class="container">
+                              <div class="row">
+                                 <div class="col-3">
+                                    <img src="{% static "imgs/girl-2.jpg" %}" class="user-ico-review" alt="">
+                                 </div>
+                                 <div class="col-9">
+                                    <h3>
+                                       Stephanie M.
+                                    </h3>
+                                    <div>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                       <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-12 col-lg-6">
+                  <div class="row">
+                     <div class="col-12 col-lg-11 mb-2 position-relative review-top">
+                        <img src="{% static "imgs/star.png" %}" class="star" alt="">
+                        <img src="{% static "imgs/commas.png" %}" class="commas" alt="">
+                        <div class="container mb-30">
+                           <div class="row">
+                              <div class="col-3">
+                                 <img src="{% static "imgs/girl-2.jpg" %}" class="user-ico-review" alt="">
+                              </div>
+                              <div class="col-9">
+                                 <h3>
+                                    Stephanie M.
+                                 </h3>
+                                 <div>
+                                    <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                    <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                    <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                    <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                    <span><i class="fa-solid fa-star" style="color: #eeb340;"></i></span>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="review-right">
+                           <p class="fs-18 fw-400 text-black">
+                              Couch.Tools was a game-changer for my academic studies. I can easily just chuck my lecture
+                              videos into it, or even a YouTube video that I want to revise, and it’ll fully transcribe
+                              what my professor said. After, it generates a super convenient summary that I can read,
+                              saving me so much time. I cannot recommend this tool enough, it’s a must have for any
+                              students, researchers, or learners!
+                           </p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,54 @@
+{% extends "dashboard-index.html" %}
+{% load static %}
+
+{% block title %}{{request.user.user_name}} / Account Settings{% endblock title %}
+
+{% block content %}
+<div class="container dash-side-outer per-h-100">
+    <script>
+        window.onload = function () {
+            var element = document.getElementById('pagesetting');
+            if (element) {
+                element.classList.add('a-sidenav-active');
+            }
+        };
+    </script>
+    <div class="row sticky-top bg-white mb-3 py-2">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="fs-32 fw-600">
+                Settings ⚙️
+            </div>
+            <div class="d-flex align-itens-center">
+                <span class="text-truncate me-2">{{user.user_name}}</span>
+                <span>
+                    <a href="{% url 'dashboard:accounts' %}"><img src="{% static "imgs/user-ico.png" %}"
+                            class="dash-nav-user" alt=""></a>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row mb-3 per-h-100">
+            <h3 class="fs-30 fw-400 d-flex mb-3">
+                <span class="me-3">
+                    Language
+                </span>
+                <span class="setting-pill fs-16 text-center">
+                    EN
+                </span>
+            </h3>
+            <h3 class="fs-30 fw-400 d-flex mb-3">
+                <span class="me-3">
+                    Video History
+                </span>
+                <a href="" class="setting-pill fs-16 text-center">
+                    clear
+                </a>
+            </h3>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+{% block javascript %}
+
+{% endblock javascript %}
