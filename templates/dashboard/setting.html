@@ -11,8 +11,29 @@
             if (element) {
                 element.classList.add('a-sidenav-active');
             }
+         
+            
         };
     </script>
+    <script>
+        {% comment %} <script>
+            window.onload = function () {
+                console.log("yess");
+                setTimeout(function () {
+                    var elements = document.getElementsByClassName('dash-side-outer-most');
+                    if (elements.length > 0) {
+                        for (var i = 0; i < elements.length; i++) {
+                            elements[i].classList.remove('animate__animated', 'animate__fadeIn');
+                        }
+                    } else {
+                        console.log("nooo");
+                    }
+                }, 500);
+                
+            };
+        </script> {% endcomment %}
+    </script>
+    
     <div class="row sticky-top bg-white mb-3 py-2">
         <div class="d-flex align-items-center justify-content-between">
             <div class="fs-32 fw-600">
@@ -22,33 +43,58 @@
                 <span class="text-truncate me-2">{{user.user_name}}</span>
                 <span>
                     <a href="{% url 'dashboard:accounts' %}"><img src="{% static "imgs/user-ico.png" %}"
-                            class="dash-nav-user" alt=""></a>
-                </span>
+                        class="dash-nav-user" alt=""></a>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row mb-3 per-h-100">
+                {% comment %} <h3 class="fs-30 fw-400 d-flex mb-3">
+                    <span class="me-3">
+                        Language
+                    </span>
+                    <span class="setting-pill fs-16 text-center">
+                        EN
+                    </span>
+                </h3> {% endcomment %}
+                <h3 class="fs-30 fw-400 d-flex mb-3">
+                    <span class="me-3">
+                        Video History
+                    </span>
+                    <button class="setting-pill fs-16 text-center" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        clear
+                    </button>
+                </h3>
             </div>
         </div>
     </div>
-    <div class="container-fluid">
-        <div class="row mb-3 per-h-100">
-            <h3 class="fs-30 fw-400 d-flex mb-3">
-                <span class="me-3">
-                    Language
-                </span>
-                <span class="setting-pill fs-16 text-center">
-                    EN
-                </span>
-            </h3>
-            <h3 class="fs-30 fw-400 d-flex mb-3">
-                <span class="me-3">
-                    Video History
-                </span>
-                <a href="" class="setting-pill fs-16 text-center">
-                    clear
-                </a>
-            </h3>
+    
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header d-none">
+                    <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h3 class="text-center">
+                        Do you really want to delete all the data?
+                    </h3>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-bs-dismiss="modal" class="btn btn-light">Cancel</button>
+                    <form action="{% url "dashboard:delete" %}" id="deleteForm" method="post">
+                        {% csrf_token %}
+                        <button type="submit" type="button" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
-</div>
-{% endblock content %}
-{% block javascript %}
-
-{% endblock javascript %}
+    
+    {% endblock content %}
+    {% block javascript %}
+    
+    {% endblock javascript %}

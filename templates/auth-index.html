@@ -36,6 +36,11 @@
       $("#success-message").html(message);
       const toast = new bootstrap.Toast(success_toast)
       toast.show()
+      // Scroll to the top of the page
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
       return true
     }
 
@@ -44,6 +49,11 @@
       $("#error-message").html(message);
       const toast = new bootstrap.Toast(error_toast)
       toast.show()
+      // Scroll to the top of the page
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
       return true
     }
 

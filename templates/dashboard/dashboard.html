@@ -182,6 +182,7 @@
         })
 
         function appendResult(result) {
+            var transcription = addLineBreaksToTranscription(result.transcription);
             $("#result").html(`
             <div class="row">
                 <div class="col-12 "> 
@@ -238,7 +239,7 @@
                         </div>
                         <div class="video-result-outer">
                             <div class="col-12 fs-16 fw-normal text-muted mb-3"  id="video-transcript">
-                                    ${result.transcription}
+                                    ${transcription}
                             </div>
                             <div class="text-end">
                                 <button onclick="copyText('video-transcript')" class="btn-login">
@@ -303,6 +304,31 @@
 
         // Provide some visual feedback (you can customize this part)
         successToast("Text Copied");
+    }
+</script>
+
+<script>
+    function addLineBreaksToTranscription(text) {
+        const transcriptionElement = document.getElementById('video-transcript');
+        if (text) {
+            const charactersPerLine = 400;
+            const paragraphSpacing = '<br><br>'; // Adjust as needed
+
+            let result = '';
+            let characterCount = 0;
+
+            for (let i = 0; i < text.length; i++) {
+                result += text[i];
+                characterCount++;
+
+                if (characterCount >= charactersPerLine && text[i] === '.') {
+                    result += paragraphSpacing; // Add line breaks and spacing after a full stop
+                    characterCount = 0; // Reset character count for the next line
+                }
+            }
+
+            return result.trim();
+        }
     }
 </script>
 {% endblock javascript %}

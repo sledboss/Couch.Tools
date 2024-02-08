@@ -163,6 +163,16 @@
     $("#register-form").on("submit", function (e) {
         e.preventDefault();
         let response = grecaptcha.getResponse();
+
+        var userName = $("#id_user_name").val();
+
+        var isValid = /^[a-zA-Z]{0,20}$/.test(userName);
+
+        if (!isValid) {
+            errorToast("Invalid Name input. Only letters (max 20 characters) allowed.")
+            return false;
+        }
+
         if (response.length == 0) {
             alert("please verify you are human!");
             return false;

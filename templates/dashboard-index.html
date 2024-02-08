@@ -7,12 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Couch Tools / {% block title %}{% endblock title %}</title>
     <link rel="icon" href="{% static "imgs/logo.png" %}" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="{% static 'bs.min.css' %}" rel="stylesheet" type="text/css" />
     <link href="{% static 'styles.css' %}" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <script src="https://www.google.com/recaptcha/api.js"></script>
     {% csrf_token %}
     <input type="hidden" name="csrfmiddlewaretoken" value="ckhUdNOTj88A...hfTnREALlks2kz">
@@ -24,6 +24,9 @@
 </head>
 
 <body>
+
+    
+
     <div class="container-fluid">
         <div class="row align-items-stretch">
             <div class="col-12 col-lg-2 px-auto px-lg-0 w20">
@@ -52,7 +55,12 @@
             $("#success-message").html(message);
             const toast = new bootstrap.Toast(success_toast)
             toast.show()
-            return true
+            // Scroll to the top of the page
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+            return true;
         }
 
         function errorToast(message) {
@@ -60,7 +68,12 @@
             $("#error-message").html(message);
             const toast = new bootstrap.Toast(error_toast)
             toast.show()
-            return true
+            // Scroll to the top of the page
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+            return true;
         }
 
         $(".toggle-password, .retoggle-password").click(function () {
@@ -89,11 +102,38 @@
             errorToast('{{message}}');
         });
     </script>
+
+    
+    
+
     {% endif %}
     {% endfor %}
     {% endif %}
 
-    {% block javascript %}{% endblock javascript %}
+    
+
+    {% block javascript %}
+
+ 
+    
+
+    
+      {% endblock javascript %}
+      <script>
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                var elements = document.getElementsByClassName('dash-side-outer-most');
+                if (elements.length > 0) {
+                    for (var i = 0; i < elements.length; i++) {
+                        elements[i].classList.remove('animate__animated', 'animate__fadeIn');
+                    }
+                } else {
+                    console.log("nooo");
+                }
+            }, 500);
+        });
+    </script>
+    
 </body>
 
 </html>
