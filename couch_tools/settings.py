@@ -32,7 +32,7 @@ SECRET_KEY = env.str("SECRET_KEY", "abcsecret")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.str("DEBUG", True)
 
-ALLOWED_HOSTS = ['couch.tools', 'www.couch.tools']
+ALLOWED_HOSTS = ['couch.tools', 'www.couch.tools', 'couchtools-3856fe1a524f.herokuapp.com']
 
 
 # Application definition
