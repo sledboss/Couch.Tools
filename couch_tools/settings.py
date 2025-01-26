@@ -32,7 +32,7 @@ SECRET_KEY = env.str("SECRET_KEY", "abcsecret")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.str("DEBUG", True)
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['couch.tools', 'www.couch.tools']
 
 
 # Application definition
