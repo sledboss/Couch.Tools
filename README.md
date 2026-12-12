@@ -2,7 +2,7 @@
 *A web app for summarising YouTube and other videos, with user accounts and paid subscriptions.*
 
 ## Context
-Built between 2023 and 2025. I had the idea but could not yet build a full web app at the time, so I saved money from a part-time job and paid a freelancer to build it. It became redundant quickly once video summarisation was built into larger AI products.
+Built in 2023. I had the idea but could not yet build a full web app at the time, so I saved money from a part-time job and paid a freelancer to build it. It became redundant quickly once video summarisation was built into larger AI products.
 
 ## What it does
 - Accepts a YouTube or other video link and transcribes the audio using OpenAI's Whisper models
